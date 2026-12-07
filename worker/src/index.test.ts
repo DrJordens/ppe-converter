@@ -2,7 +2,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import rawFile from '../../public/data/grade-systems.json?raw'
 import type { GradeData, GradeSystem } from '../../src/types'
-import { handleRequest, type Env } from './index'
+import { handleRequest, passwordsMatch, type Env } from './index'
+
+const PASSWORD = 'correct-horse-battery-staple'
 
 const env: Env = {
   GITHUB_TOKEN: 'token',
@@ -10,6 +12,7 @@ const env: Env = {
   ALLOWED_ORIGINS: 'https://allowed.example',
   ADMIN_EMAIL: 'admin@example.org',
   RESEND_API_KEY: 'resend-key',
+  EDIT_PASSWORD: PASSWORD,
 }
 
 const original = JSON.parse(rawFile) as GradeData
@@ -57,20 +60,79 @@ beforeEach(() => {
   vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
 
-function post(body: unknown, origin: string | null = 'https://allowed.example') {
+function post(
+  body: unknown,
+  origin: string | null = 'https://allowed.example',
+  { password = PASSWORD, config = env, path = '/api/grade-systems' }: { password?: string | null; config?: Env; path?: string } = {},
+) {
   return handleRequest(
-    new Request('https://api.test/api/grade-systems', {
+    new Request(`https://api.test${path}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}) },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(origin ? { Origin: origin } : {}),
+        ...(password === null ? {} : { Authorization: `Bearer ${password}` }),
+      },
       body: typeof body === 'string' ? body : JSON.stringify(body),
     }),
-    env,
+    config,
   )
 }
 
 function withPpe(system: GradeSystem, index: number, ppe: number): GradeSystem {
   return { ...system, conversions: system.conversions.map((c, i) => (i === index ? { ...c, ppe } : c)) } as GradeSystem
 }
+
+describe('worker: edit password', () => {
+  const change = () => ({ previous: vwo, updated: withPpe(vwo, 0, 4.5) })
+
+  it.each([
+    ['missing', null],
+    ['wrong', 'not-the-password'],
+    ['empty', ''],
+    ['a prefix of the real one', PASSWORD.slice(0, -1)],
+    ['the real one plus extra characters', `${PASSWORD}x`],
+  ])('401 and no commit or email when the password is %s', async (_name, password) => {
+    const response = await post(change(), 'https://allowed.example', { password })
+    expect(response.status).toBe(401)
+    expect(mock.puts).toHaveLength(0)
+    expect(mock.emails).toHaveLength(0)
+    expect(JSON.stringify(await response.json())).not.toContain(PASSWORD)
+  })
+
+  it('does not read or process the body before the password is accepted', async () => {
+    const response = await post('{not json', 'https://allowed.example', { password: 'wrong' })
+    expect(response.status).toBe(401)
+  })
+
+  it('fails closed (503) when no password, or a too short one, is configured', async () => {
+    for (const EDIT_PASSWORD of [undefined, '', 'short']) {
+      const response = await post(change(), 'https://allowed.example', { config: { ...env, EDIT_PASSWORD }, password: EDIT_PASSWORD ?? '' })
+      expect(response.status).toBe(503)
+    }
+    expect(mock.puts).toHaveLength(0)
+  })
+
+  it('verify endpoint accepts the right password and rejects others, without touching GitHub', async () => {
+    expect((await post({}, 'https://allowed.example', { path: '/api/verify' })).status).toBe(200)
+    expect((await post({}, 'https://allowed.example', { path: '/api/verify', password: 'nope' })).status).toBe(401)
+    expect(vi.mocked(fetch)).not.toHaveBeenCalled()
+  })
+
+  it('429 when the rate limiter refuses the caller, before the password is even compared', async () => {
+    const limit = vi.fn(async () => ({ success: false }))
+    const response = await post(change(), 'https://allowed.example', { config: { ...env, RATE_LIMITER: { limit } } })
+    expect(response.status).toBe(429)
+    expect(limit).toHaveBeenCalledTimes(1)
+    expect(mock.puts).toHaveLength(0)
+  })
+
+  it('passwordsMatch is exact', async () => {
+    expect(await passwordsMatch('abc', 'abc')).toBe(true)
+    expect(await passwordsMatch('abc', 'abd')).toBe(false)
+    expect(await passwordsMatch('', 'abc')).toBe(false)
+  })
+})
 
 describe('worker: saving a correction', () => {
   it('commits only the changed system as a minimal diff and emails the admin', async () => {
@@ -171,5 +233,6 @@ describe('worker: CORS preflight', () => {
     )
     expect(response.status).toBe(204)
     expect(response.headers.get('Access-Control-Allow-Methods')).toContain('POST')
+    expect(response.headers.get('Access-Control-Allow-Headers')).toContain('Authorization')
   })
 })

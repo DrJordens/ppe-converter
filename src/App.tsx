@@ -9,7 +9,8 @@ import { convertGrade, roundToPPE, stepPPE } from './utils/ppe'
 import type { GradeSystem, PPEValue } from './types'
 import logo from './assets/logo_NL_RGB.png'
 import { EditGradeSystemDialog } from './components/EditGradeSystemDialog'
-import { saveAvailable, saveGradeSystem } from './api/saveGradeSystem'
+import { PasswordDialog } from './components/PasswordDialog'
+import { SaveError, saveAvailable, saveGradeSystem, verifyEditPassword } from './api/saveGradeSystem'
 
 // Update this to the address that should receive error reports and system requests
 const ADMIN_EMAIL = 'd.r.jordens@uu.nl'
@@ -26,9 +27,12 @@ function App() {
   const [adjustments, setAdjustments] = useState<Record<number, PPEValue>>({})
   // Whether to show the final output section
   const [showOutput, setShowOutput]   = useState(false)
-  // "Corrigeer Cijfersysteem" dialog and the confirmation shown after a successful correction
-  const [editing, setEditing]         = useState(false)
-  const [notice, setNotice]           = useState<string | null>(null)
+  // "Corrigeer Cijfersysteem": password prompt, edit dialog and the confirmation shown after a successful correction.
+  // The edit password is kept in memory only: it is gone after a page reload and never written to storage.
+  const [askingPassword, setAskingPassword] = useState(false)
+  const [editPassword, setEditPassword]     = useState<string | null>(null)
+  const [editing, setEditing]               = useState(false)
+  const [notice, setNotice]                 = useState<string | null>(null)
 
   if (loading) return <p className="p-6 text-gray-500">Laden...</p>
   if (error)   return <p className="p-6 text-red-600">Fout bij laden: {error}</p>
@@ -70,6 +74,30 @@ function App() {
     setAdjustments({})   // clear tweaks — base conversions are different for every system
     setShowOutput(false)
     setNotice(null)
+  }
+
+  function handleStartCorrection() {
+    setNotice(null)
+    if (editPassword !== null) setEditing(true)
+    else setAskingPassword(true)
+  }
+
+  function handlePasswordVerified(password: string) {
+    setEditPassword(password)
+    setAskingPassword(false)
+    setEditing(true)
+  }
+
+  async function handleSave(previous: GradeSystem, updated: GradeSystem) {
+    try {
+      return await saveGradeSystem(previous, updated, editPassword ?? '')
+    } catch (err) {
+      if (err instanceof SaveError && err.status === 401) {
+        setEditPassword(null) // ask again next time
+        throw new SaveError('Het bewerkingswachtwoord is niet (meer) geldig. Annuleer en probeer het opnieuw met het juiste wachtwoord.', 401)
+      }
+      throw err
+    }
   }
 
   function handleSystemCorrected(stored: GradeSystem) {
@@ -143,7 +171,7 @@ function App() {
                 <div>
                   <button
                     type="button"
-                    onClick={() => { setNotice(null); setEditing(true) }}
+                    onClick={handleStartCorrection}
                     disabled={!saveAvailable}
                     title={saveAvailable ? undefined : 'Niet beschikbaar: de opslagservice is niet geconfigureerd.'}
                     className="text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md px-4 py-2 hover:bg-gray-50 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
@@ -161,10 +189,18 @@ function App() {
           </div>
         </section>
 
+        {askingPassword && (
+          <PasswordDialog
+            onVerify={verifyEditPassword}
+            onVerified={handlePasswordVerified}
+            onClose={() => setAskingPassword(false)}
+          />
+        )}
+
         {editing && selectedSystem && (
           <EditGradeSystemDialog
             system={selectedSystem}
-            onSave={saveGradeSystem}
+            onSave={handleSave}
             onSaved={handleSystemCorrected}
             onClose={() => setEditing(false)}
           />

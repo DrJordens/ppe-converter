@@ -16,7 +16,8 @@ export function Modal({ title, children, onEscape, tone = 'default' }: Props) {
   const titleId = useId()
 
   useEffect(() => {
-    ref.current?.focus()
+    // Keep focus on a field that already grabbed it (e.g. autoFocus); otherwise focus the dialog itself
+    if (!ref.current?.contains(document.activeElement)) ref.current?.focus()
   }, [])
 
   useEffect(() => {

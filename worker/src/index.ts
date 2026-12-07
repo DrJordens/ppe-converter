@@ -16,9 +16,12 @@ export interface Env {
   ADMIN_EMAIL: string           // receives a notification for every change
   EMAIL_FROM?: string           // sender used for the notification (Resend)
   RESEND_API_KEY?: string       // secret: email notifications are skipped when absent
+  EDIT_PASSWORD?: string        // secret: shared password required to correct grade systems (min. 12 characters)
+  RATE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> } // optional Cloudflare rate limit binding
 }
 
 const MAX_BODY_BYTES = 50_000
+const MIN_PASSWORD_LENGTH = 12
 const GITHUB_API = 'https://api.github.com'
 
 class HttpError extends Error {
@@ -36,7 +39,7 @@ function corsHeaders(request: Request, env: Env): Record<string, string> {
   return {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   }
@@ -202,6 +205,34 @@ async function notifyAdmin(env: Env, system: GradeSystem, result: CommitResult):
   }
 }
 
+async function sha256(text: string): Promise<Uint8Array> {
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))
+}
+
+// Compare digests instead of the raw strings so the comparison time does not depend on how much matched
+export async function passwordsMatch(supplied: string, expected: string): Promise<boolean> {
+  const [a, b] = await Promise.all([sha256(supplied), sha256(expected)])
+  let difference = 0
+  for (let i = 0; i < a.length; i++) difference |= a[i] ^ b[i]
+  return difference === 0
+}
+
+// Every request that changes data (or checks the password) must carry the shared edit password
+async function authorize(request: Request, env: Env): Promise<void> {
+  // Fail closed: without a sufficiently long password nobody can edit
+  if (!env.EDIT_PASSWORD || env.EDIT_PASSWORD.length < MIN_PASSWORD_LENGTH) {
+    throw new HttpError(503, 'Bewerken is niet geconfigureerd. Neem contact op met de beheerder.')
+  }
+  if (env.RATE_LIMITER) {
+    const key = request.headers.get('CF-Connecting-IP') ?? 'unknown'
+    const { success } = await env.RATE_LIMITER.limit({ key })
+    if (!success) throw new HttpError(429, 'Te veel pogingen. Probeer het over een minuut opnieuw.')
+  }
+  const header = request.headers.get('Authorization') ?? ''
+  const supplied = header.startsWith('Bearer ') ? header.slice('Bearer '.length) : ''
+  if (!(await passwordsMatch(supplied, env.EDIT_PASSWORD))) throw new HttpError(401, 'Onjuist wachtwoord.')
+}
+
 export async function handleRequest(request: Request, env: Env): Promise<Response> {
   const cors = corsHeaders(request, env)
   const url = new URL(request.url)
@@ -211,10 +242,16 @@ export async function handleRequest(request: Request, env: Env): Promise<Respons
   }
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
   if (url.pathname === '/api/health') return json({ ok: true }, 200, cors)
-  if (url.pathname !== '/api/grade-systems') return json({ error: 'Niet gevonden.' }, 404, cors)
+  if (url.pathname !== '/api/grade-systems' && url.pathname !== '/api/verify') {
+    return json({ error: 'Niet gevonden.' }, 404, cors)
+  }
   if (request.method !== 'POST') return json({ error: 'Methode niet toegestaan.' }, 405, cors)
 
   try {
+    await authorize(request, env)
+    // Lets the browser check the password before showing the edit dialog
+    if (url.pathname === '/api/verify') return json({ ok: true }, 200, cors)
+
     const raw = await request.text()
     if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) throw new HttpError(413, 'Het verzoek is te groot.')
 

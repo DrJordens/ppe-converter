@@ -11,6 +11,13 @@ ALLOWED_ORIGINS = "https://drjordens.github.io"
 ADMIN_EMAIL = "d.r.jordens@uu.nl"
 EMAIL_FROM = "PPE Conversietool <onboarding@resend.dev>"
 
+# Limits password guessing: at most 10 requests per minute per IP address
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
 # Secrets are NOT stored here. Set them once with:
 #   npx wrangler secret put GITHUB_TOKEN
 #   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put EDIT_PASSWORD   (shared edit password, at least 12 characters)

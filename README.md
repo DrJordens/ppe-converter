@@ -36,15 +36,19 @@ Edit `public/data/grade-systems.json`. Each system has a `type`:
 
 ## Correcting a grade system from the tool ("Corrigeer Cijfersysteem")
 
-Under the selected grade system, users can press **Corrigeer Cijfersysteem**. A pop-up shows the system with editable
-values (add/remove rows too). **Opslaan** opens a second warning that the change applies to **all users**; only after
-**Ja, wijzigingen doorvoeren** is anything saved. **Annuleer** (in either pop-up, or Escape) closes everything and changes nothing.
+Under the selected grade system, users can press **Corrigeer Cijfersysteem**. Using the tool itself needs no password,
+but this button asks for the **shared edit password** first (see below). Once it is accepted, a pop-up shows the system
+with editable values (add/remove rows too). **Opslaan** opens a second warning that the change applies to **all users**;
+only after **Ja, wijzigingen doorvoeren** is anything saved. **Annuleer** (in any of the pop-ups, or Escape) closes
+everything and changes nothing.
 
 How a confirmed change reaches everyone:
 
-1. The browser sends the old and new version of that one system to the Cloudflare Worker in `worker/`.
-2. The Worker validates it (same rules as the browser, see `src/utils/gradeSystemEdit.ts`), refuses it if someone else
-   changed that system in the meantime, and **commits** it to `public/data/grade-systems.json` on `main`.
+1. The browser sends the old and new version of that one system, together with the edit password, to the Cloudflare
+   Worker in `worker/`.
+2. The Worker checks the password, validates the change (same rules as the browser, see
+   `src/utils/gradeSystemEdit.ts`), refuses it if someone else changed that system in the meantime, and **commits** it
+   to `public/data/grade-systems.json` on `main`.
 3. The commit triggers the deploy workflow (tests, build, Pages), so everyone has the change within a few minutes.
    The user who saved sees it immediately.
 4. The Worker emails the administrator which system changed and what changed, with a link to the commit.
@@ -52,8 +56,20 @@ How a confirmed change reaches everyone:
 Every change is therefore a git commit: to undo one, revert that commit on GitHub (the email links to it).
 If the tests fail on a bad data change, the deploy stops and the previous version stays online.
 
-> There is no login: anyone with the link can use the button. The protection is the double confirmation, server-side
-> validation, the commit history and the email to the administrator.
+### The shared edit password
+
+- The administrator chooses one password and gives it personally to the staff who may correct grade systems.
+- It is stored only as the Worker secret `EDIT_PASSWORD`, never in the repository or in the website code. The browser
+  sends it in an `Authorization` header over HTTPS, and the Worker compares it in constant time.
+- The Worker refuses all edits if the secret is missing or shorter than 12 characters. Use a long random one, for example
+  `node -e "console.log(require('crypto').randomBytes(18).toString('base64url'))"`.
+- The browser keeps it in memory only: users are asked again after reloading the page, and also when the server
+  stops accepting it. It is never written to local storage.
+- Password guesses are limited to 10 requests per minute per IP address (Cloudflare rate limit in `wrangler.toml`).
+- **Changing the password** (for example when someone leaves): run `npx wrangler secret put EDIT_PASSWORD` in `worker/`
+  and tell the remaining staff. No redeploy of the website is needed.
+- The password does not identify who made a change. The commit history and the email only show that an authorised
+  person did.
 
 ### One-time setup of the Worker
 
@@ -68,14 +84,15 @@ If the tests fail on a bad data change, the deploy stops and the previous versio
    npx wrangler login
    npx wrangler secret put GITHUB_TOKEN
    npx wrangler secret put RESEND_API_KEY
+   npx wrangler secret put EDIT_PASSWORD
    npx wrangler deploy        # prints the Worker URL, e.g. https://ppe-converter-api.<you>.workers.dev
    ```
    Check `GITHUB_REPO`, `ALLOWED_ORIGINS` and `ADMIN_EMAIL` in `worker/wrangler.toml` first.
 4. In the GitHub repository go to Settings → Secrets and variables → Actions → **Variables** and add `API_URL` with the
    Worker URL (no trailing slash), then re-run the deploy workflow. Until `API_URL` is set, the button is disabled.
 
-For local testing run `npm run dev` with `VITE_API_URL` set in a `.env.local` file, and add `http://localhost:5173` to
-`ALLOWED_ORIGINS` in `worker/.dev.vars` when running `npx wrangler dev`.
+For local testing run `npm run dev` with `VITE_API_URL` set in a `.env.local` file, and put
+`ALLOWED_ORIGINS=http://localhost:5173` and a test `EDIT_PASSWORD` in `worker/.dev.vars` when running `npx wrangler dev`.
 
 ## Deployment
 
