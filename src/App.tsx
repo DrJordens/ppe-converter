@@ -248,11 +248,17 @@ function App() {
             <h2 className="text-base font-semibold text-gray-800 mb-2">
               Stap 3 — Vakken prioriteit geven (optioneel)
             </h2>
-            <p className="text-sm text-gray-500 mb-4">
-              Er zijn twee manieren om te prioriteren:
-              1. Met de knoppen -/+ kun je de actuele PPE-waarde per vak handmatig aanpassen. 
-              2. Bij &ldquo;Hoe vaak meetellen?&rdquo; kun je weging introduceren door aan te geven hoe vaak de (aangepaste) PPE-waarde meetelt bij het berekenen van het totaal (default is 1, en decimalen met een komma of punt zijn toegestaan, bijvoorbeeld 1.25 of 1,5).
-            </p>
+            <div className="text-sm text-gray-500 mb-4">
+              <p>Er zijn twee manieren om te prioriteren:</p>
+              <ol className="list-decimal pl-5 mt-1 space-y-1">
+                <li>Met de knoppen -/+ kun je de actuele PPE-waarde per vak handmatig aanpassen.</li>
+                <li>
+                  Bij &ldquo;Hoe vaak meetellen?&rdquo; kun je weging introduceren door aan te geven hoe vaak de
+                  (aangepaste) PPE-waarde meetelt bij het berekenen van het totaal (default is 1, en decimalen
+                  met een komma of punt zijn toegestaan, bijvoorbeeld 1.25 of 1,5).
+                </li>
+              </ol>
+            </div>
             <PriorityAdjuster rows={rows} onAdjust={handleAdjust} onWeightChange={handleWeightChange} />
 
             {hasUnknownGrades && (
