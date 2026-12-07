@@ -35,6 +35,29 @@ export function stepPPE(value: PPEValue, direction: 1 | -1): PPEValue {
   return PPE_VALUES[newIdx]
 }
 
+export const MAX_WEIGHT = 1000
+
+// "Hoe vaak meetellen?": a number of 0 or more, with comma or dot as decimal separator.
+// Returns null for anything else (empty, negative, text, absurdly large).
+export function parseWeight(input: string): number | null {
+  const text = input.trim()
+  if (!/^\d+([.,]\d+)?$/.test(text)) return null
+  const weight = Number(text.replace(',', '.'))
+  return weight <= MAX_WEIGHT ? weight : null
+}
+
+export function formatWeight(weight: number): string {
+  return String(weight).replace('.', ',')
+}
+
+// Weighted mean of PPE values, rounded to the nearest PPE step. A weight of 3 counts the value three times.
+// Returns null when there is nothing to average (no items, or all weights 0).
+export function weightedMeanPPE(items: { ppe: PPEValue; weight: number }[]): PPEValue | null {
+  const totalWeight = items.reduce((sum, item) => sum + item.weight, 0)
+  if (totalWeight <= 0) return null
+  return roundToPPE(items.reduce((sum, item) => sum + item.ppe * item.weight, 0) / totalWeight)
+}
+
 // Look up a raw grade string in a grade system and return the corresponding PPE value
 // Returns null if the grade is unrecognised or outside all defined ranges
 export function convertGrade(rawGrade: string, system: GradeSystem): PPEValue | null {

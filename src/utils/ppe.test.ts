@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import gradeJson from '../../public/data/grade-systems.json'
 import type { GradeData, GradeSystem } from '../types'
-import { PPE_VALUES, convertGrade, formatPPE, parseGrade, roundToPPE, stepPPE } from './ppe'
+import { PPE_VALUES, convertGrade, formatPPE, formatWeight, parseGrade, parseWeight, roundToPPE, stepPPE, weightedMeanPPE } from './ppe'
 
 const data = gradeJson as unknown as GradeData
 const byId = (id: string): GradeSystem => {
@@ -40,6 +40,47 @@ describe('PPE scale helpers', () => {
   it('formats with a Dutch decimal comma', () => {
     expect(formatPPE(3.25)).toBe('3,25')
     expect(formatPPE(4.0)).toBe('4,0')
+  })
+})
+
+describe('weighting ("Hoe vaak meetellen?")', () => {
+  it('parses weights: 0 or more, comma or dot', () => {
+    expect(parseWeight('1')).toBe(1)
+    expect(parseWeight(' 2 ')).toBe(2)
+    expect(parseWeight('1,5')).toBe(1.5)
+    expect(parseWeight('0.5')).toBe(0.5)
+    expect(parseWeight('0')).toBe(0)
+  })
+
+  it('rejects anything that is not a plain non-negative number', () => {
+    for (const bad of ['', ' ', '-1', 'a', '1x', '1.2.3', '1,', ',5', '1e3', '1001', 'Infinity']) {
+      expect(parseWeight(bad), bad).toBeNull()
+    }
+  })
+
+  it('formats weights with a decimal comma', () => {
+    expect(formatWeight(1.5)).toBe('1,5')
+    expect(formatWeight(2)).toBe('2')
+  })
+
+  it('equals the plain mean when every weight is 1', () => {
+    const items = [{ ppe: 5.0 as const, weight: 1 }, { ppe: 3.0 as const, weight: 1 }]
+    expect(weightedMeanPPE(items)).toBe(roundToPPE(4))
+  })
+
+  it('counts a value as many times as its weight', () => {
+    // 5.0 counted 3 times and 3.0 once: (15 + 3) / 4 = 4.5
+    expect(weightedMeanPPE([{ ppe: 5.0, weight: 3 }, { ppe: 3.0, weight: 1 }])).toBe(4.5)
+    // 3.0 counted 3 times: (5 + 9) / 4 = 3.5
+    expect(weightedMeanPPE([{ ppe: 5.0, weight: 1 }, { ppe: 3.0, weight: 3 }])).toBe(3.5)
+    // decimals work: (5 * 1.5 + 3 * 0.5) / 2 = 4.5
+    expect(weightedMeanPPE([{ ppe: 5.0, weight: 1.5 }, { ppe: 3.0, weight: 0.5 }])).toBe(4.5)
+  })
+
+  it('ignores courses with weight 0 and returns null when nothing counts', () => {
+    expect(weightedMeanPPE([{ ppe: 5.0, weight: 0 }, { ppe: 2.0, weight: 1 }])).toBe(2.0)
+    expect(weightedMeanPPE([{ ppe: 5.0, weight: 0 }])).toBeNull()
+    expect(weightedMeanPPE([])).toBeNull()
   })
 })
 

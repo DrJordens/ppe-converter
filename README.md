@@ -8,8 +8,10 @@ is a static file served with the app.
 
 1. Choose a grade system (see `public/data/grade-systems.json`).
 2. Paste course names and grades, one per line.
-3. Optionally adjust the PPE value per course.
-4. Convert: the result table shows the per-course PPE and the overall PPE (mean, rounded to the nearest valid step).
+3. Optionally adjust the PPE value per course, and/or set "Hoe vaak meetellen?" (default 1, decimals allowed, 0 = not
+   counted) to make a course count more than once in the total.
+4. Convert: the result table shows the per-course PPE and the overall PPE (the weighted mean, rounded to the nearest
+   valid step). The weight column only appears in the result and exports when a weight differs from 1.
 
 ## Development
 

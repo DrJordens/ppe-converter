@@ -6,14 +6,17 @@ interface Row {
   rawGrade: string
   prelimPPE: PPEValue | null
   adjustedPPE: PPEValue | null
+  weightText: string        // what the user typed (default "1")
+  weight: number | null     // parsed weight; null when the text is not a valid number
 }
 
 interface Props {
   rows: Row[]
   onAdjust: (index: number, direction: 1 | -1) => void
+  onWeightChange: (index: number, text: string) => void
 }
 
-export function PriorityAdjuster({ rows, onAdjust }: Props) {
+export function PriorityAdjuster({ rows, onAdjust, onWeightChange }: Props) {
   return (
     <div className="bg-white border border-gray-300 rounded-lg overflow-hidden">
       <table className="w-full text-sm">
@@ -22,6 +25,7 @@ export function PriorityAdjuster({ rows, onAdjust }: Props) {
             <th className="text-left px-4 py-2 font-medium text-gray-600">Vak</th>
             <th className="text-left px-4 py-2 font-medium text-gray-600">Origineel cijfer</th>
             <th className="text-center px-4 py-2 font-medium text-gray-600" colSpan={3}>PPE-waarde</th>
+            <th className="text-center px-4 py-2 font-medium text-gray-600">Hoe vaak meetellen?</th>
           </tr>
         </thead>
         <tbody>
@@ -67,6 +71,27 @@ export function PriorityAdjuster({ rows, onAdjust }: Props) {
                   Cijfer niet herkend
                 </td>
               )}
+
+              {/* How many times this (adjusted) PPE value counts towards the total; default 1 */}
+              <td className="px-4 py-2 text-center">
+                {row.adjustedPPE !== null ? (
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    value={row.weightText}
+                    onChange={e => onWeightChange(i, e.target.value)}
+                    aria-label={`Hoe vaak meetellen? ${row.course || `rij ${i + 1}`}`}
+                    aria-invalid={row.weight === null}
+                    className={`w-20 text-center border rounded-md px-2 py-1 tabular-nums focus:outline-none focus:ring-1
+                      ${row.weight === null
+                        ? 'border-red-500 focus:ring-red-400'
+                        : 'border-gray-300 focus:ring-amber-400'}`}
+                  />
+                ) : (
+                  <span className="text-gray-300">—</span>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>

@@ -5,7 +5,7 @@ import { GradeSystemInfo } from './components/GradeSystemInfo'
 import { CourseGradeInput } from './components/CourseGradeInput'
 import { PriorityAdjuster } from './components/PriorityAdjuster'
 import { OutputTable } from './components/OutputTable'
-import { convertGrade, roundToPPE, stepPPE } from './utils/ppe'
+import { convertGrade, stepPPE, parseWeight, weightedMeanPPE } from './utils/ppe'
 import type { GradeSystem, PPEValue } from './types'
 import logo from './assets/logo_NL_RGB.png'
 import { EditGradeSystemDialog } from './components/EditGradeSystemDialog'
@@ -25,6 +25,8 @@ function App() {
   const [gradesText, setGradesText]   = useState('')
   // Per-row manual PPE tweaks; keyed by row index
   const [adjustments, setAdjustments] = useState<Record<number, PPEValue>>({})
+  // Per-row "Hoe vaak meetellen?" as typed by the user; keyed by row index, missing means the default "1"
+  const [weights, setWeights]         = useState<Record<number, string>>({})
   // Whether to show the final output section
   const [showOutput, setShowOutput]   = useState(false)
   // "Corrigeer Cijfersysteem": password prompt, edit dialog and the confirmation shown after a successful correction.
@@ -48,30 +50,40 @@ function App() {
     ? 'Het aantal vakken mag niet groter zijn dan het aantal cijfers.'
     : null
 
-  // Build one row object per grade line, with preliminary and adjusted PPE values
+  // Build one row object per grade line, with preliminary and adjusted PPE values and the counting weight
   const rows = gradeLines.map((rawGrade, i) => {
     const prelim   = selectedSystem ? convertGrade(rawGrade, selectedSystem) : null
     const adjusted = adjustments[i] ?? prelim
-    return { course: courseLines[i] ?? '', rawGrade, prelimPPE: prelim, adjustedPPE: adjusted }
+    const weightText = weights[i] ?? '1'
+    return {
+      course: courseLines[i] ?? '', rawGrade, prelimPPE: prelim, adjustedPPE: adjusted,
+      weightText, weight: parseWeight(weightText),
+    }
   })
 
   const hasUnknownGrades = rows.some(r => r.prelimPPE === null)
+  const hasInvalidWeights = rows.some(r => r.adjustedPPE !== null && r.weight === null)
+  // Every course may count 0 times, but at least one has to count or there is nothing to average
+  const nothingCounts = rows.length > 0 && !hasInvalidWeights
+    && rows.every(r => r.weight === null || r.weight === 0)
   const canConvert = selectedSystem !== null
     && gradeLines.length > 0
     && inputError === null
     && !hasUnknownGrades
+    && !hasInvalidWeights
+    && !nothingCounts
 
-  // Rows that have a valid adjusted PPE (used for overall calculation and output)
+  // Rows that have a valid adjusted PPE and weight (used for overall calculation and output)
   const validRows = rows.filter(
-    (r): r is typeof r & { adjustedPPE: PPEValue } => r.adjustedPPE !== null
+    (r): r is typeof r & { adjustedPPE: PPEValue; weight: number } =>
+      r.adjustedPPE !== null && r.weight !== null
   )
-  const overallPPE = validRows.length > 0
-    ? roundToPPE(validRows.reduce((sum, r) => sum + r.adjustedPPE, 0) / validRows.length)
-    : null
+  const overallPPE = weightedMeanPPE(validRows.map(r => ({ ppe: r.adjustedPPE, weight: r.weight })))
 
   function handleSelectSystem(id: string) {
     setSelectedId(id)
     setAdjustments({})   // clear tweaks — base conversions are different for every system
+    setWeights({})
     setShowOutput(false)
     setNotice(null)
   }
@@ -103,6 +115,7 @@ function App() {
   function handleSystemCorrected(stored: GradeSystem) {
     replaceSystem(stored)
     setAdjustments({})   // the conversions changed, so earlier tweaks and results are stale
+    setWeights({})
     setShowOutput(false)
     setEditing(false)
     setNotice('Het cijfersysteem is bijgewerkt voor alle gebruikers. Het kan enkele minuten duren voordat de wijziging ook voor anderen zichtbaar is.')
@@ -111,7 +124,13 @@ function App() {
   function handleGradesChange(text: string) {
     setGradesText(text)
     setAdjustments({})   // changing source grades invalidates any existing tweaks
+    setWeights({})
     setShowOutput(false)
+  }
+
+  function handleWeightChange(index: number, text: string) {
+    setWeights(prev => ({ ...prev, [index]: text }))
+    setShowOutput(false) // require the user to press Convert again after changing a weight
   }
 
   function handleAdjust(index: number, direction: 1 | -1) {
@@ -126,6 +145,7 @@ function App() {
     setCoursesText('')
     setGradesText('')
     setAdjustments({})
+    setWeights({})
     setShowOutput(false)
   }
 
@@ -229,14 +249,26 @@ function App() {
               Stap 3 — Vakken prioriteit geven (optioneel)
             </h2>
             <p className="text-sm text-gray-500 mb-4">
-              Gebruik de knoppen -/+ om de PPE-waarde per vak handmatig aan te passen.
+              Gebruik de knoppen -/+ om de PPE-waarde per vak handmatig aan te passen. Bij &ldquo;Hoe vaak
+              meetellen?&rdquo; geeft u aan hoe vaak de aangepaste PPE-waarde meetelt in het totaal
+              (standaard 1; een komma of punt is toegestaan, bijvoorbeeld 2 of 1,5).
             </p>
-            <PriorityAdjuster rows={rows} onAdjust={handleAdjust} />
+            <PriorityAdjuster rows={rows} onAdjust={handleAdjust} onWeightChange={handleWeightChange} />
 
             {hasUnknownGrades && (
               <p className="mt-3 text-sm text-red-600">
                 Een of meer cijfers worden niet herkend in het geselecteerde systeem.
                 Corrigeer deze om door te gaan.
+              </p>
+            )}
+            {hasInvalidWeights && (
+              <p className="mt-3 text-sm text-red-600">
+                Vul bij &ldquo;Hoe vaak meetellen?&rdquo; een getal in van 0 of hoger (bijvoorbeeld 1 of 1,5).
+              </p>
+            )}
+            {nothingCounts && (
+              <p className="mt-3 text-sm text-red-600">
+                Minstens één vak moet meetellen: vul bij ten minste één vak een waarde groter dan 0 in.
               </p>
             )}
 

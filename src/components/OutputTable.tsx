@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { PPEValue } from '../types'
-import { formatPPE } from '../utils/ppe'
+import { formatPPE, formatWeight } from '../utils/ppe'
 
 interface OutputRow {
   course: string
@@ -8,6 +8,7 @@ interface OutputRow {
   prelimPPE: PPEValue | null
   adjustedPPE: PPEValue  // always non-null at this stage
   wasAdjusted: boolean
+  weight: number         // how many times the adjusted PPE counts in the total (default 1)
 }
 
 interface Props {
@@ -19,6 +20,8 @@ interface Props {
 export function OutputTable({ systemName, rows, overallPPE }: Props) {
   // Tracks which copy button was last pressed so we can show a brief confirmation
   const [copied, setCopied] = useState<'overall' | 'short' | 'full' | null>(null)
+  // Only mention weights in the output when at least one course does not simply count once
+  const hasWeights = rows.some(r => r.weight !== 1)
 
   function copyText(text: string, key: 'overall' | 'short' | 'full') {
     navigator.clipboard.writeText(text).then(() => {
@@ -32,13 +35,16 @@ export function OutputTable({ systemName, rows, overallPPE }: Props) {
     const lines = [
       `Geselecteerd systeem: ${systemName}`,
       '',
-      'Vak\tOrigineel cijfer\tPPE )\tPPE (definitief)\tAangepast',
+      ['Vak', 'Origineel cijfer', 'PPE (voorlopig)', 'PPE (definitief)', 'Aangepast', ...(hasWeights ? ['Hoe vaak meegeteld'] : [])].join('\t'),
       ...rows.map(r => {
         const prelim = r.prelimPPE !== null ? formatPPE(r.prelimPPE) : '—'
         const direction = r.wasAdjusted && r.prelimPPE !== null
           ? r.adjustedPPE > r.prelimPPE ? '↑' : '↓'
           : ''
-        return [r.course, r.rawGrade.replace('.', ','), prelim, formatPPE(r.adjustedPPE), direction].join('\t')
+        return [
+          r.course, r.rawGrade.replace('.', ','), prelim, formatPPE(r.adjustedPPE), direction,
+          ...(hasWeights ? [formatWeight(r.weight)] : []),
+        ].join('\t')
       }),
       '',
       `Totaal PPE\t\t\t${formatPPE(overallPPE)}`,
@@ -50,7 +56,10 @@ export function OutputTable({ systemName, rows, overallPPE }: Props) {
   function buildShortTSV(): string {
     const lines = [
       ...rows.map(r =>
-        [r.course, r.rawGrade.replace('.', ','), formatPPE(r.adjustedPPE)].join('\t')
+        [
+          r.course, r.rawGrade.replace('.', ','), formatPPE(r.adjustedPPE),
+          ...(hasWeights ? [formatWeight(r.weight)] : []),
+        ].join('\t')
       ),
       '',
       `Totaal PPE\t\t${formatPPE(overallPPE)}`,
@@ -72,6 +81,9 @@ export function OutputTable({ systemName, rows, overallPPE }: Props) {
               <th className="text-left px-4 py-2 font-medium text-gray-600">Origineel cijfer</th>
               <th className="text-left px-4 py-2 font-medium text-gray-600">PPE (voorlopig)</th>
               <th className="text-left px-4 py-2 font-medium text-gray-600">PPE (definitief)</th>
+              {hasWeights && (
+                <th className="text-left px-4 py-2 font-medium text-gray-600">Hoe vaak meegeteld</th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -96,15 +108,19 @@ export function OutputTable({ systemName, rows, overallPPE }: Props) {
                     <span className="ml-1 text-red-500 text-md font-bold">↓</span>
                   )}
                 </td>
+                {hasWeights && (
+                  <td className="px-4 py-2 text-gray-700 tabular-nums">{formatWeight(row.weight)}</td>
+                )}
               </tr>
             ))}
 
-            {/* Overall PPE row — mean of all adjusted values, rounded to nearest PPE step */}
+            {/* Overall PPE row — weighted mean of all adjusted values, rounded to nearest PPE step */}
             <tr className="bg-gray-50 border-t-2 border-gray-300 font-semibold">
               <td className="px-4 py-2 text-gray-800" colSpan={3}>Totaal PPE</td>
               <td className="px-4 py-2 text-gray-900 text-sm tabular-nums">
                 {formatPPE(overallPPE)}
               </td>
+              {hasWeights && <td />}
             </tr>
           </tbody>
         </table>
