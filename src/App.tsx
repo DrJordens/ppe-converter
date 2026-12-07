@@ -1,7 +1,204 @@
+import { useState } from 'react'
+import { useGradeData } from './hooks/useGradeData'
+import { GradeSystemSelector } from './components/GradeSystemSelector'
+import { GradeSystemInfo } from './components/GradeSystemInfo'
+import { CourseGradeInput } from './components/CourseGradeInput'
+import { PriorityAdjuster } from './components/PriorityAdjuster'
+import { OutputTable } from './components/OutputTable'
+import { convertGrade, roundToPPE, stepPPE } from './utils/ppe'
+import type { PPEValue } from './types'
+import logo from './assets/logo_NL_RGB.png'
+
+// Update this to the address that should receive error reports and system requests
+const ADMIN_EMAIL = 'd.r.jordens@uu.nl'
+
 function App() {
+  const { gradeData, loading, error } = useGradeData()
+
+  // Which grade system the user has picked
+  const [selectedId, setSelectedId]   = useState<string | null>(null)
+  // Raw text from the two input areas — one entry per line
+  const [coursesText, setCoursesText] = useState('')
+  const [gradesText, setGradesText]   = useState('')
+  // Per-row manual PPE tweaks; keyed by row index
+  const [adjustments, setAdjustments] = useState<Record<number, PPEValue>>({})
+  // Whether to show the final output section
+  const [showOutput, setShowOutput]   = useState(false)
+
+  if (loading) return <p className="p-6 text-gray-500">Laden...</p>
+  if (error)   return <p className="p-6 text-red-600">Fout bij laden: {error}</p>
+
+  const systems        = gradeData!.gradeSystems
+  const selectedSystem = systems.find(s => s.id === selectedId) ?? null
+
+  // Split input text on both Unix and Windows line endings; filter blanks from grades
+  const courseLines = coursesText.split(/\r?\n/).map(l => l.trim())
+  const gradeLines  = gradesText.split(/\r?\n/).map(l => l.trim()).filter(l => l !== '')
+
+  const inputError = courseLines.filter(l => l !== '').length > gradeLines.length
+    ? 'Het aantal vakken mag niet groter zijn dan het aantal cijfers.'
+    : null
+
+  // Build one row object per grade line, with preliminary and adjusted PPE values
+  const rows = gradeLines.map((rawGrade, i) => {
+    const prelim   = selectedSystem ? convertGrade(rawGrade, selectedSystem) : null
+    const adjusted = adjustments[i] ?? prelim
+    return { course: courseLines[i] ?? '', rawGrade, prelimPPE: prelim, adjustedPPE: adjusted }
+  })
+
+  const hasUnknownGrades = rows.some(r => r.prelimPPE === null)
+  const canConvert = selectedSystem !== null
+    && gradeLines.length > 0
+    && inputError === null
+    && !hasUnknownGrades
+
+  // Rows that have a valid adjusted PPE (used for overall calculation and output)
+  const validRows = rows.filter(
+    (r): r is typeof r & { adjustedPPE: PPEValue } => r.adjustedPPE !== null
+  )
+  const overallPPE = validRows.length > 0
+    ? roundToPPE(validRows.reduce((sum, r) => sum + r.adjustedPPE, 0) / validRows.length)
+    : null
+
+  function handleSelectSystem(id: string) {
+    setSelectedId(id)
+    setAdjustments({})   // clear tweaks — base conversions are different for every system
+    setShowOutput(false)
+  }
+
+  function handleGradesChange(text: string) {
+    setGradesText(text)
+    setAdjustments({})   // changing source grades invalidates any existing tweaks
+    setShowOutput(false)
+  }
+
+  function handleAdjust(index: number, direction: 1 | -1) {
+    const current = rows[index].adjustedPPE
+    if (current === null) return
+    setAdjustments(prev => ({ ...prev, [index]: stepPPE(current, direction) }))
+    setShowOutput(false) // require the user to press Convert again after adjusting
+  }
+
+  function handleClearAll() {
+    setSelectedId(null)
+    setCoursesText('')
+    setGradesText('')
+    setAdjustments({})
+    setShowOutput(false)
+  }
+
+  // Pre-fill the mailto subject/body so reports are immediately identifiable
+  const mailtoError   = `mailto:${ADMIN_EMAIL}?subject=Foutmelding%20cijfersysteem&body=Systeem%3A%20${encodeURIComponent(selectedSystem?.name ?? '(niet geselecteerd)')}`
+  const mailtoRequest = `mailto:${ADMIN_EMAIL}?subject=Verzoek%20nieuw%20cijfersysteem`
+
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <h1 className="text-2xl font-bold text-gray-800">PPE Grade Converter</h1>
+    <div className="min-h-screen bg-gray-50">
+
+      {/* ── Header ─────────────────────────────────────────────────── */}
+      <header className="bg-[#FFCD00] border-b border-gray-300 px-6 py-4 flex justify-between items-center shadow-sm">
+        <img src={logo} alt="Universiteit Utrecht" width="160" />
+        <h1 className="text-xl font-semibold text-[#000000]">
+          Faculteit Geesteswetenschappen - PPE Conversietool
+        </h1>
+        <button
+          onClick={handleClearAll}
+          className="bg-red-800 text-sm font-medium text-[#FFFFFF] hover:bg-red-700 hover:text-[#FFFFFF] transition-colors"
+          style={{ border: '1px solid #82181a', borderRadius: '6px', padding: 12, cursor: 'pointer' }}
+        >
+          Alles wissen
+        </button>
+        
+      </header>
+
+      <main className="max-w-5xl mx-auto px-6 py-8 space-y-6">
+
+        {/* ── Stap 1: Cijfersysteem kiezen ───────────────────────────── */}
+        <section className="bg-white rounded-lg border border-gray-300 p-6 shadow-sm" >
+          <h2 className="text-base font-semibold text-gray-800 mb-4">
+            Stap 1 — Kies een cijfersysteem
+          </h2>
+          <div className="flex gap-6 items-start">
+            <GradeSystemSelector
+              systems={systems}
+              selectedId={selectedId}
+              onSelect={handleSelectSystem}
+            />
+            {selectedSystem && <GradeSystemInfo system={selectedSystem} />}
+          </div>
+        </section>
+
+        {/* ── Stap 2: Vakken en cijfers invoeren ─────────────────────── */}
+        {selectedSystem && (
+          <section className="bg-white rounded-lg border border-gray-300 p-6 shadow-sm">
+            <h2 className="text-base font-semibold text-gray-800 mb-4">
+              Stap 2 — Voer vakken en cijfers in
+            </h2>
+            <CourseGradeInput
+              coursesText={coursesText}
+              gradesText={gradesText}
+              onCoursesChange={setCoursesText}
+              onGradesChange={handleGradesChange}
+              error={inputError}
+            />
+          </section>
+        )}
+
+        {/* ── Stap 3: Prioritering ───────────────────────────────────── */}
+        {rows.length > 0 && inputError === null && (
+          <section className="bg-white rounded-lg border border-gray-300 p-6 shadow-sm">
+            <h2 className="text-base font-semibold text-gray-800 mb-2">
+              Stap 3 — Vakken prioriteit geven (optioneel)
+            </h2>
+            <p className="text-sm text-gray-500 mb-4">
+              Gebruik de knoppen -/+ om de PPE-waarde per vak handmatig aan te passen.
+            </p>
+            <PriorityAdjuster rows={rows} onAdjust={handleAdjust} />
+
+            {hasUnknownGrades && (
+              <p className="mt-3 text-sm text-red-600">
+                Een of meer cijfers worden niet herkend in het geselecteerde systeem.
+                Corrigeer deze om door te gaan.
+              </p>
+            )}
+
+            <button
+              onClick={() => setShowOutput(true)}
+              disabled={!canConvert}
+              className={`mt-5 px-7 py-2.5 rounded-md font-semibold text-md text-shadow-sm transition-colors
+                ${canConvert
+                  ? 'bg-amber-400 outline-amber-600 text-white hover:bg-yellow-500 shadow-md'
+                  : 'bg-gray-300 text-gray-400 cursor-not-allowed'}`}
+            >
+              Converteren
+            </button>
+          </section>
+        )}
+
+        {/* ── Stap 4: Resultaat ─────────────────────────────────────── */}
+        {showOutput && overallPPE !== null && selectedSystem && (
+          <section className="bg-white rounded-lg border border-gray-300 p-6 shadow-sm">
+            <h2 className="text-base font-semibold text-gray-800 mb-4">
+              Stap 4 — Resultaat
+            </h2>
+            <OutputTable
+              systemName={selectedSystem.name}
+              rows={validRows.map(r => ({
+                ...r,
+                wasAdjusted: r.prelimPPE !== null && r.adjustedPPE !== r.prelimPPE,
+              }))}
+              overallPPE={overallPPE}
+            />
+          </section>
+        )}
+
+        {/* ── Footer: fout melden / systeem aanvragen ───────────────── */}
+        <footer className="text-center text-md text-gray-500 space-x-4 pb-4">
+          <a href={mailtoError}   className="hover:text-gray-600 hover:underline">Fout melden</a>
+          <span>·</span>
+          <a href={mailtoRequest} className="hover:text-gray-600 hover:underline">Cijfersysteem aanvragen</a>
+        </footer>
+
+      </main>
     </div>
   )
 }

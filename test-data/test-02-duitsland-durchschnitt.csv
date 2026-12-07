@@ -1,0 +1,15 @@
+﻿# Systeem:;Duitsland - Durchschnittsnote (invers: 1 = best)
+# Systeem-ID:;de-durchschnittsnote
+# Opmerking:;INVERS SYSTEEM: lagere cijfers zijn beter
+
+Vak;Cijfer;Verwacht PPE;Opmerkingen
+Mathematik;1,0;5,0;uitstekend (invers systeem)
+Biologie;1,3;4,5;
+Geschichte;1,6;4,0;
+Chemie;1,8;3,75;
+Wirtschaft;2,1;3,5;
+Englisch;2,3;3,25;
+Geographie;2,6;3,0;
+Sport;2,8;2,0;
+Kunst;3,0;1,0;onvoldoende (invers)
+Musik;4,0;1,0;onvoldoende (invers)

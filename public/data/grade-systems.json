@@ -1,0 +1,2321 @@
+{
+  "gradeSystems": [
+    {
+      "id": "nl-vwo",
+      "country": "Nederland",
+      "name": "10-puntsschaal (VWO)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 8.5,
+          "ppe": 5.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 7.5,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.26,
+          "ppe": 3.75
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 6.76,
+          "ppe": 3.25
+        },
+        {
+          "min": 6.5,
+          "ppe": 3.0
+        },
+        {
+          "min": 6.26,
+          "ppe": 2.5
+        },
+        {
+          "min": 6.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "usa-gpa",
+      "country": "Verenigde Staten",
+      "name": "GPA (4,0-schaal)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 4.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 3.43,
+          "ppe": 4.0
+        },
+        {
+          "min": 3.2,
+          "ppe": 3.75
+        },
+        {
+          "min": 3.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 2.76,
+          "ppe": 3.25
+        },
+        {
+          "min": 2.43,
+          "ppe": 3.0
+        },
+        {
+          "min": 2.2,
+          "ppe": 2.5
+        },
+        {
+          "min": 2.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "usa-letters",
+      "country": "Verenigde Staten",
+      "name": "Letters",
+      "type": "exact",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "A+",
+          "ppe": 5.0
+        },
+        {
+          "grade": "A",
+          "ppe": 4.5
+        },
+        {
+          "grade": "A-",
+          "ppe": 4.0
+        },
+        {
+          "grade": "B+",
+          "ppe": 3.75
+        },
+        {
+          "grade": "B",
+          "ppe": 3.5
+        },
+        {
+          "grade": "B-",
+          "ppe": 3.25
+        },
+        {
+          "grade": "C+",
+          "ppe": 2.5
+        },
+        {
+          "grade": "C",
+          "ppe": 2.0
+        },
+        {
+          "grade": "D",
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "usa-percentage",
+      "country": "Verenigde Staten",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 90.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 80.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 70.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 60.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ib-totaal",
+      "country": "Internationaal",
+      "name": "International Baccalaureate (totaalscore)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 37.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 35.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 33.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 32.0,
+          "ppe": 3.75
+        },
+        {
+          "min": 31.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 30.0,
+          "ppe": 3.25
+        },
+        {
+          "min": 29.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 27.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 24.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ib-per-vak",
+      "country": "Internationaal",
+      "name": "International Baccalaureate (per vak, 1–6)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 6.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "belgie-100",
+      "country": "België",
+      "name": "100-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 85.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 80.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 75.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 72.6,
+          "ppe": 3.75
+        },
+        {
+          "min": 70.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 67.6,
+          "ppe": 3.25
+        },
+        {
+          "min": 65.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 62.6,
+          "ppe": 2.5
+        },
+        {
+          "min": 60.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 10.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "belgie-20",
+      "country": "België",
+      "name": "20-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 18.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 16.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 14.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 12.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "de-durchschnittsnote",
+      "country": "Duitsland",
+      "name": "Durchschnittsnote (1,0–6,0)",
+      "type": "threshold",
+      "inverse": true,
+      "conversions": [
+        {
+          "min": 1.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 1.2,
+          "ppe": 4.5
+        },
+        {
+          "min": 1.5,
+          "ppe": 4.0
+        },
+        {
+          "min": 1.7,
+          "ppe": 3.75
+        },
+        {
+          "min": 2.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 2.2,
+          "ppe": 3.25
+        },
+        {
+          "min": 2.5,
+          "ppe": 3.0
+        },
+        {
+          "min": 2.7,
+          "ppe": 2.5
+        },
+        {
+          "min": 2.8,
+          "ppe": 2.0
+        },
+        {
+          "min": 2.9,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "de-punten",
+      "country": "Duitsland",
+      "name": "Puntensysteem Abitur (0–15)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 13.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 12.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 11.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 10.0,
+          "ppe": 3.75
+        },
+        {
+          "min": 9.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 8.0,
+          "ppe": 3.25
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "franstalig-20",
+      "country": "Franstalig",
+      "name": "20-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 18.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 17.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 16.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 15.0,
+          "ppe": 3.75
+        },
+        {
+          "min": 14.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 13.0,
+          "ppe": 3.25
+        },
+        {
+          "min": 12.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 10.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 8.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "turkije-5",
+      "country": "Turkije",
+      "name": "5-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "turkije-percentage",
+      "country": "Turkije",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 85.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 70.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 55.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 45.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "italie-100",
+      "country": "Italië",
+      "name": "100-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 97.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 92.5,
+          "ppe": 4.0
+        },
+        {
+          "min": 87.5,
+          "ppe": 3.75
+        },
+        {
+          "min": 85.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 80.0,
+          "ppe": 3.25
+        },
+        {
+          "min": 75.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 70.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 60.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "italie-10",
+      "country": "Italië",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 9.7,
+          "ppe": 4.5
+        },
+        {
+          "min": 9.5,
+          "ppe": 4.0
+        },
+        {
+          "min": 8.8,
+          "ppe": 3.75
+        },
+        {
+          "min": 8.5,
+          "ppe": 3.5
+        },
+        {
+          "min": 8.0,
+          "ppe": 3.25
+        },
+        {
+          "min": 7.5,
+          "ppe": 3.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 6.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "italie-uni",
+      "country": "Italië",
+      "name": "Universitaire schaal (18–30)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 30.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 29.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 28.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 27.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 26.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 25.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 24.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 23.0,
+          "ppe": 1.5
+        },
+        {
+          "min": 22.0,
+          "ppe": 1.0
+        },
+        {
+          "min": 18.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "albanie",
+      "country": "Albanië",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 9.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 6.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "australie",
+      "country": "Australië",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 83.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 73.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 63.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "oostenrijk",
+      "country": "Oostenrijk",
+      "name": "5-puntsschaal (1 is best)",
+      "type": "threshold",
+      "inverse": true,
+      "conversions": [
+        {
+          "min": 1.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 3.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "brazilie",
+      "country": "Brazilië",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 9.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "bulgarije",
+      "country": "Bulgarije",
+      "name": "6-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "colombia",
+      "country": "Colombia",
+      "name": "5-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 4.6,
+          "ppe": 5.0
+        },
+        {
+          "min": 3.7,
+          "ppe": 4.0
+        },
+        {
+          "min": 3.5,
+          "ppe": 3.5
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "cyprus-grieks",
+      "country": "Cyprus",
+      "name": "Grieks systeem (percentage)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 95.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 80.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 65.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "cyprus-turks",
+      "country": "Cyprus",
+      "name": "Turks systeem (10-puntsschaal)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "egypte",
+      "country": "Egypte",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 90.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 80.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 65.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "finland-10",
+      "country": "Finland",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "finland-7",
+      "country": "Finland",
+      "name": "7-puntsschaal (cijfer)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 7.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "finland-7-letter",
+      "country": "Finland",
+      "name": "7-puntsschaal (Latijns letter)",
+      "type": "exact",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "L",
+          "ppe": 5.0
+        },
+        {
+          "grade": "E",
+          "ppe": 4.0
+        },
+        {
+          "grade": "M",
+          "ppe": 3.5
+        },
+        {
+          "grade": "C",
+          "ppe": 3.0
+        },
+        {
+          "grade": "B",
+          "ppe": 2.0
+        },
+        {
+          "grade": "A",
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "georgie",
+      "country": "Georgië",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "griekenland-20",
+      "country": "Griekenland",
+      "name": "20-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 18.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 16.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 13.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 10.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "griekenland-10",
+      "country": "Griekenland",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 8.5,
+          "ppe": 4.0
+        },
+        {
+          "min": 6.5,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "griekenland-100",
+      "country": "Griekenland",
+      "name": "100-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 85.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 65.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hongarije",
+      "country": "Hongarije",
+      "name": "5-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "india-percentage",
+      "country": "India",
+      "name": "Percentage (slaaggrens ≥30)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 70.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 60.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 55.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 50.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 30.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "india-percentage-40",
+      "country": "India",
+      "name": "Percentage (slaaggrens ≥40)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 70.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 60.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 55.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 50.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 40.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "india-letters",
+      "country": "India",
+      "name": "Lettergraden",
+      "type": "exact",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "O",
+          "ppe": 5.0
+        },
+        {
+          "grade": "A+",
+          "ppe": 4.0
+        },
+        {
+          "grade": "A",
+          "ppe": 3.5
+        },
+        {
+          "grade": "B+",
+          "ppe": 3.0
+        },
+        {
+          "grade": "B",
+          "ppe": 2.5
+        },
+        {
+          "grade": "C",
+          "ppe": 2.0
+        },
+        {
+          "grade": "P",
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "india-10",
+      "country": "India",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "indonesie-10",
+      "country": "Indonesië",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "indonesie-100",
+      "country": "Indonesië",
+      "name": "100-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 100.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 90.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 80.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 70.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 60.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 40.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ierland",
+      "country": "Ierland",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 90.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 75.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 55.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 40.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 20.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "israel",
+      "country": "Israël",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 85.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 75.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 55.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 45.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "japan",
+      "country": "Japan",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 80.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 70.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 60.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "letland",
+      "country": "Letland",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "libanon-100",
+      "country": "Libanon",
+      "name": "100-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 80.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 70.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 60.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "libanon-20",
+      "country": "Libanon",
+      "name": "20-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 18.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 16.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 14.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 12.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 10.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "litouwen-10",
+      "country": "Litouwen",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "litouwen-100",
+      "country": "Litouwen",
+      "name": "100-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 92.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 84.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 75.0,
+          "ppe": 3.25
+        },
+        {
+          "min": 67.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 58.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 50.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "luxemburg-60",
+      "country": "Luxemburg",
+      "name": "60-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 60.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 40.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 30.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 20.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "luxemburg-20",
+      "country": "Luxemburg",
+      "name": "20-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 18.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 16.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 14.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 12.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "macedonie",
+      "country": "Noord-Macedonië",
+      "name": "5-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "malawi",
+      "country": "Malawi",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 75.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 65.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 50.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "mexico-60",
+      "country": "Mexico",
+      "name": "Percentage (slaaggrens ≥60)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 90.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 80.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 60.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "mexico-70",
+      "country": "Mexico",
+      "name": "Percentage (slaaggrens ≥70)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 90.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 80.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 70.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "myanmar",
+      "country": "Myanmar",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 65.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 40.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 30.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "nz",
+      "country": "Nieuw-Zeeland",
+      "name": "Achievementschaal (1–9)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "nz-letters",
+      "country": "Nieuw-Zeeland",
+      "name": "Lettergraden",
+      "type": "exact",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "E",
+          "ppe": 4.0
+        },
+        {
+          "grade": "M",
+          "ppe": 3.0
+        },
+        {
+          "grade": "A",
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
+      "id": "noorwegen",
+      "country": "Noorwegen",
+      "name": "6-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 6.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "polen",
+      "country": "Polen",
+      "name": "6-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 6.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 4.5,
+          "ppe": 3.5
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "portugal",
+      "country": "Portugal",
+      "name": "20-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 18.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 16.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 14.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 10.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "roemenie",
+      "country": "Roemenië",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 0.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "rusland",
+      "country": "Rusland",
+      "name": "5-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "europees-baccalaureaat",
+      "country": "Europees",
+      "name": "European Baccalaureate (EB)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 8.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 6.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "servie",
+      "country": "Servië",
+      "name": "5-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "slowakije",
+      "country": "Slowakije",
+      "name": "5-puntsschaal (1 is best)",
+      "type": "threshold",
+      "inverse": true,
+      "conversions": [
+        {
+          "min": 1.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "country": "Zuid-Korea",
+      "name": "Rangschikking (1–9)",
+      "type": "threshold",
+      "inverse": true,
+      "conversions": [
+        {
+          "min": 1.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 2.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "spanje",
+      "country": "Spanje",
+      "name": "10-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 10.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 9.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 7.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 6.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "zweden",
+      "country": "Zweden",
+      "name": "Lettergraden",
+      "type": "exact",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "A",
+          "ppe": 4.5
+        },
+        {
+          "grade": "B",
+          "ppe": 4.0
+        },
+        {
+          "grade": "C",
+          "ppe": 3.5
+        },
+        {
+          "grade": "D",
+          "ppe": 3.0
+        },
+        {
+          "grade": "E",
+          "ppe": 2.0
+        },
+        {
+          "grade": "F",
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "zwitserland",
+      "country": "Zwitserland",
+      "name": "6-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.75,
+          "ppe": 4.0
+        },
+        {
+          "min": 5.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 4.5,
+          "ppe": 3.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 3.5,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "syrie",
+      "country": "Syrië",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 90.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 80.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 70.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 65.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 40.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "uk-gcse-nummer",
+      "country": "Verenigd Koninkrijk",
+      "name": "GCSE/IGCSE (1–9)",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 9.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 7.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 5.0,
+          "ppe": 3.25
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 2.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "uk-gcse-letters",
+      "country": "Verenigd Koninkrijk",
+      "name": "GCSE/IGCSE (letter)",
+      "type": "exact",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "A*",
+          "ppe": 5.0
+        },
+        {
+          "grade": "A",
+          "ppe": 4.5
+        },
+        {
+          "grade": "B",
+          "ppe": 4.0
+        },
+        {
+          "grade": "C",
+          "ppe": 3.5
+        },
+        {
+          "grade": "D",
+          "ppe": 3.25
+        },
+        {
+          "grade": "E",
+          "ppe": 2.0
+        },
+        {
+          "grade": "F",
+          "ppe": 1.0
+        },
+        {
+          "grade": "G",
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "uk-percentage",
+      "country": "Verenigd Koninkrijk",
+      "name": "Percentage",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 90.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 80.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 70.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 60.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 50.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 40.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 20.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "venezuela",
+      "country": "Venezuela",
+      "name": "20-puntsschaal",
+      "type": "threshold",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 16.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 13.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 10.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    }
+  ]
+}
