@@ -23,7 +23,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # A data correction that breaks the tests (e.g. invalid PPE values) must not be deployed
+      - run: npm test
       - run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

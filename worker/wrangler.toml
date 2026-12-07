@@ -1,0 +1,16 @@
+name = "ppe-converter-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "DrJordens/ppe-converter"
+GITHUB_BRANCH = "main"
+DATA_PATH = "public/data/grade-systems.json"
+# Origins (comma-separated) that may call the API from a browser
+ALLOWED_ORIGINS = "https://drjordens.github.io"
+ADMIN_EMAIL = "d.r.jordens@uu.nl"
+EMAIL_FROM = "PPE Conversietool <onboarding@resend.dev>"
+
+# Secrets are NOT stored here. Set them once with:
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put RESEND_API_KEY

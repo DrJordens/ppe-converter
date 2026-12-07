@@ -34,6 +34,49 @@ Edit `public/data/grade-systems.json`. Each system has a `type`:
 
 `npm test` checks that ids are unique and that every `ppe` is a valid PPE value.
 
+## Correcting a grade system from the tool ("Corrigeer Cijfersysteem")
+
+Under the selected grade system, users can press **Corrigeer Cijfersysteem**. A pop-up shows the system with editable
+values (add/remove rows too). **Opslaan** opens a second warning that the change applies to **all users**; only after
+**Ja, wijzigingen doorvoeren** is anything saved. **Annuleer** (in either pop-up, or Escape) closes everything and changes nothing.
+
+How a confirmed change reaches everyone:
+
+1. The browser sends the old and new version of that one system to the Cloudflare Worker in `worker/`.
+2. The Worker validates it (same rules as the browser, see `src/utils/gradeSystemEdit.ts`), refuses it if someone else
+   changed that system in the meantime, and **commits** it to `public/data/grade-systems.json` on `main`.
+3. The commit triggers the deploy workflow (tests, build, Pages), so everyone has the change within a few minutes.
+   The user who saved sees it immediately.
+4. The Worker emails the administrator which system changed and what changed, with a link to the commit.
+
+Every change is therefore a git commit: to undo one, revert that commit on GitHub (the email links to it).
+If the tests fail on a bad data change, the deploy stops and the previous version stays online.
+
+> There is no login: anyone with the link can use the button. The protection is the double confirmation, server-side
+> validation, the commit history and the email to the administrator.
+
+### One-time setup of the Worker
+
+1. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) for this repository only
+   with **Contents: Read and write**.
+2. Email: create a [Resend](https://resend.com) API key. With the default sender (`onboarding@resend.dev`) Resend only
+   delivers to the address the Resend account was registered with, so register with the administrator address
+   (or verify your own domain and change `EMAIL_FROM` in `worker/wrangler.toml`).
+3. Deploy the Worker (needs a free Cloudflare account):
+   ```bash
+   cd worker
+   npx wrangler login
+   npx wrangler secret put GITHUB_TOKEN
+   npx wrangler secret put RESEND_API_KEY
+   npx wrangler deploy        # prints the Worker URL, e.g. https://ppe-converter-api.<you>.workers.dev
+   ```
+   Check `GITHUB_REPO`, `ALLOWED_ORIGINS` and `ADMIN_EMAIL` in `worker/wrangler.toml` first.
+4. In the GitHub repository go to Settings → Secrets and variables → Actions → **Variables** and add `API_URL` with the
+   Worker URL (no trailing slash), then re-run the deploy workflow. Until `API_URL` is set, the button is disabled.
+
+For local testing run `npm run dev` with `VITE_API_URL` set in a `.env.local` file, and add `http://localhost:5173` to
+`ALLOWED_ORIGINS` in `worker/.dev.vars` when running `npx wrangler dev`.
+
 ## Deployment
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the app and publishes `dist/` to GitHub Pages.

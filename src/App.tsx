@@ -6,14 +6,16 @@ import { CourseGradeInput } from './components/CourseGradeInput'
 import { PriorityAdjuster } from './components/PriorityAdjuster'
 import { OutputTable } from './components/OutputTable'
 import { convertGrade, roundToPPE, stepPPE } from './utils/ppe'
-import type { PPEValue } from './types'
+import type { GradeSystem, PPEValue } from './types'
 import logo from './assets/logo_NL_RGB.png'
+import { EditGradeSystemDialog } from './components/EditGradeSystemDialog'
+import { saveAvailable, saveGradeSystem } from './api/saveGradeSystem'
 
 // Update this to the address that should receive error reports and system requests
 const ADMIN_EMAIL = 'd.r.jordens@uu.nl'
 
 function App() {
-  const { gradeData, loading, error } = useGradeData()
+  const { gradeData, loading, error, replaceSystem } = useGradeData()
 
   // Which grade system the user has picked
   const [selectedId, setSelectedId]   = useState<string | null>(null)
@@ -24,6 +26,9 @@ function App() {
   const [adjustments, setAdjustments] = useState<Record<number, PPEValue>>({})
   // Whether to show the final output section
   const [showOutput, setShowOutput]   = useState(false)
+  // "Corrigeer Cijfersysteem" dialog and the confirmation shown after a successful correction
+  const [editing, setEditing]         = useState(false)
+  const [notice, setNotice]           = useState<string | null>(null)
 
   if (loading) return <p className="p-6 text-gray-500">Laden...</p>
   if (error)   return <p className="p-6 text-red-600">Fout bij laden: {error}</p>
@@ -64,6 +69,15 @@ function App() {
     setSelectedId(id)
     setAdjustments({})   // clear tweaks — base conversions are different for every system
     setShowOutput(false)
+    setNotice(null)
+  }
+
+  function handleSystemCorrected(stored: GradeSystem) {
+    replaceSystem(stored)
+    setAdjustments({})   // the conversions changed, so earlier tweaks and results are stale
+    setShowOutput(false)
+    setEditing(false)
+    setNotice('Het cijfersysteem is bijgewerkt voor alle gebruikers. Het kan enkele minuten duren voordat de wijziging ook voor anderen zichtbaar is.')
   }
 
   function handleGradesChange(text: string) {
@@ -123,9 +137,38 @@ function App() {
               selectedId={selectedId}
               onSelect={handleSelectSystem}
             />
-            {selectedSystem && <GradeSystemInfo system={selectedSystem} />}
+            {selectedSystem && (
+              <div className="flex-1 flex flex-col gap-3">
+                <GradeSystemInfo system={selectedSystem} />
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => { setNotice(null); setEditing(true) }}
+                    disabled={!saveAvailable}
+                    title={saveAvailable ? undefined : 'Niet beschikbaar: de opslagservice is niet geconfigureerd.'}
+                    className="text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md px-4 py-2 hover:bg-gray-50 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Corrigeer Cijfersysteem
+                  </button>
+                  {notice && (
+                    <p role="status" className="mt-3 text-sm text-green-800 bg-green-50 border border-green-200 rounded-md px-3 py-2">
+                      {notice}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </section>
+
+        {editing && selectedSystem && (
+          <EditGradeSystemDialog
+            system={selectedSystem}
+            onSave={saveGradeSystem}
+            onSaved={handleSystemCorrected}
+            onClose={() => setEditing(false)}
+          />
+        )}
 
         {/* ── Stap 2: Vakken en cijfers invoeren ─────────────────────── */}
         {selectedSystem && (

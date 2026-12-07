@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import type { GradeData } from '../types'
+import { useState, useEffect, useCallback } from 'react'
+import type { GradeData, GradeSystem } from '../types'
 
 // A custom hook is just a function whose name starts with "use".
 // It can call built-in React hooks like useState and useEffect.
@@ -11,7 +11,8 @@ export function useGradeData() {
   const [error, setError]         = useState<string | null>(null)
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/grade-systems.json`)
+    // no-cache: always revalidate so a correction made by a colleague shows up on the next page load
+    fetch(`${import.meta.env.BASE_URL}data/grade-systems.json`, { cache: 'no-cache' })
       .then(response => {
         if (!response.ok) throw new Error(`Kon cijfersystemen niet laden (HTTP ${response.status})`)
         return response.json()
@@ -26,5 +27,14 @@ export function useGradeData() {
       })
   }, [])
 
-  return { gradeData, loading, error }
+  // Swap in a corrected system locally so the author sees the change immediately,
+  // before the redeployed site reaches other users
+  const replaceSystem = useCallback((system: GradeSystem) => {
+    setGradeData(prev => prev && {
+      ...prev,
+      gradeSystems: prev.gradeSystems.map(s => (s.id === system.id ? system : s)),
+    })
+  }, [])
+
+  return { gradeData, loading, error, replaceSystem }
 }
