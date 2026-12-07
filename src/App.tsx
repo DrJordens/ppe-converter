@@ -160,7 +160,7 @@ function App() {
       <header className="bg-[#FFCD00] border-b border-gray-300 px-6 py-4 flex justify-between items-center shadow-sm">
         <img src={logo} alt="Universiteit Utrecht" width="160" />
         <h1 className="text-xl font-semibold text-[#000000]">
-          Faculteit Geesteswetenschappen - PPE Conversietool
+          Faculteit Geesteswetenschappen - PPE-conversietool
         </h1>
         <button
           onClick={handleClearAll}
@@ -249,9 +249,9 @@ function App() {
               Stap 3 — Vakken prioriteit geven (optioneel)
             </h2>
             <p className="text-sm text-gray-500 mb-4">
-              Gebruik de knoppen -/+ om de PPE-waarde per vak handmatig aan te passen. Bij &ldquo;Hoe vaak
-              meetellen?&rdquo; geeft u aan hoe vaak de aangepaste PPE-waarde meetelt in het totaal
-              (standaard 1; een komma of punt is toegestaan, bijvoorbeeld 2 of 1,5).
+              Er zijn twee manieren om te prioriteren:
+              1. Met de knoppen -/+ kun je de actuele PPE-waarde per vak handmatig aanpassen. 
+              2. Bij &ldquo;Hoe vaak meetellen?&rdquo; kun je weging introduceren door aan te geven hoe vaak de (aangepaste) PPE-waarde meetelt bij het berekenen van het totaal (default is 1, en decimalen met een komma of punt zijn toegestaan, bijvoorbeeld 1.25 of 1,5).
             </p>
             <PriorityAdjuster rows={rows} onAdjust={handleAdjust} onWeightChange={handleWeightChange} />
 
