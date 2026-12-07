@@ -1,32 +1,46 @@
-# React + TypeScript + Vite
+# PPE Conversietool
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Client-side web app for the Faculty of Humanities (Universiteit Utrecht) that converts foreign grades to the
+PPE scale (1,0 – 5,0). Built with React, TypeScript, Vite and Tailwind CSS. There is no backend; all grade data
+is a static file served with the app.
 
-Currently, two official plugins are available:
+## How it works
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Choose a grade system (see `public/data/grade-systems.json`).
+2. Paste course names and grades, one per line.
+3. Optionally adjust the PPE value per course.
+4. Convert: the result table shows the per-course PPE and the overall PPE (mean, rounded to the nearest valid step).
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci
+npm run dev       # dev server at http://localhost:5173/ppe-converter/
+npm test          # unit tests (Vitest)
+npm run lint      # oxlint
+npm run build     # type-check + production build into dist/
+npm run preview   # serve the production build locally
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`test-data/` contains sample CSV inputs for manual testing.
+
+## Updating grade systems
+
+Edit `public/data/grade-systems.json`. Each system has a `type`:
+
+- `threshold`: `{ min, ppe }` entries; the highest `min` not above the grade wins.
+- `range`: `{ min, max, ppe }` entries.
+- `exact`: `{ grade, ppe }` entries (letters; case-insensitive).
+
+`npm test` checks that ids are unique and that every `ppe` is a valid PPE value.
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the app and publishes `dist/` to GitHub Pages.
+One-time setup: in the repository settings, set **Pages → Source** to **GitHub Actions**.
+The app is served from `https://<owner>.github.io/ppe-converter/`; this sub-path is set via `base` in `vite.config.ts`
+(change it to `/` when hosting at a domain root). Any static web server can host the contents of `dist/`.
+
+## Configuration
+
+The address used by the "Fout melden" and "Cijfersysteem aanvragen" links is `ADMIN_EMAIL` in `src/App.tsx`.
