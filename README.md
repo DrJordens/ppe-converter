@@ -55,8 +55,9 @@ How a confirmed change reaches everyone:
    The user who saved sees it immediately.
 4. The Worker emails the administrator which system changed and what changed, with a link to the commit.
 
-Every change is therefore a git commit: to undo one, revert that commit on GitHub (the email links to it).
-If the tests fail on a bad data change, the deploy stops and the previous version stays online.
+Every change is therefore a git commit, so there is always a history of who-changed-what. To undo a change, either
+correct the value again with the same button, or run `git revert <commit-id>` and push (the email contains the link to
+the commit). If the tests fail on a bad data change, the deploy stops and the previous version stays online.
 
 ### The shared edit password
 
@@ -73,28 +74,166 @@ If the tests fail on a bad data change, the deploy stops and the previous versio
 - The password does not identify who made a change. The commit history and the email only show that an authorised
   person did.
 
-### One-time setup of the Worker
+## Step-by-step: switch on "Corrigeer Cijfersysteem" (for beginners)
 
-1. Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) for this repository only
-   with **Contents: Read and write**.
-2. Email: create a [Resend](https://resend.com) API key. With the default sender (`onboarding@resend.dev`) Resend only
-   delivers to the address the Resend account was registered with, so register with the administrator address
-   (or verify your own domain and change `EMAIL_FROM` in `worker/wrangler.toml`).
-3. Deploy the Worker (needs a free Cloudflare account):
+Until you do this, the button on the live site is **greyed out**. Everything else in the tool already works. You need
+to do these steps **once**; it takes about 30–45 minutes. Nothing here costs money (free plans are enough).
+
+What you are setting up, in plain words: the website itself is only files, so it cannot save anything. A tiny program
+called a **Worker** (hosted for free by Cloudflare) receives the correction, checks the password, saves the change in
+this GitHub repository, and sends you an email. To do that it needs three secrets, which you create in steps 1–3.
+
+**Checklist**
+
+- [ ] Step 1: choose the edit password
+- [ ] Step 2: create a GitHub token
+- [ ] Step 3: create a Resend account (for the emails)
+- [ ] Step 4: create a Cloudflare account
+- [ ] Step 5: deploy the Worker
+- [ ] Step 6: give the Worker its secrets
+- [ ] Step 7: tell the website where the Worker is
+- [ ] Step 8: test it
+- [ ] Step 9: share the password with your colleagues
+
+> **Keep the three secrets (password, GitHub token, Resend key) in a password manager.** Never put them in the
+> repository, in an email, or in a chat. GitHub and Resend only show them once.
+
+### Step 1 — Choose the edit password
+
+Open a terminal in VS Code (menu **Terminal → New Terminal**) and run:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(18).toString('base64url'))"
+```
+
+It prints something like `q3Zk8mP0vJt2xW9bLr5YhA7c`. That is your password: copy it into your password manager now.
+(You may also make up your own, as long as it is at least 12 characters and hard to guess. The Worker refuses to work
+with a shorter one.)
+
+### Step 2 — Create a GitHub token (lets the Worker save changes in this repository)
+
+1. Go to <https://github.com/settings/personal-access-tokens/new> (log in as `DrJordens`).
+2. **Token name:** `ppe-converter-worker`.
+3. **Expiration:** choose *1 year* and put a reminder in your calendar. When it expires, saving stops working and you
+   must repeat this step (see "Maintenance" below).
+4. **Resource owner:** `DrJordens`.
+5. **Repository access:** choose **Only select repositories**, then pick `ppe-converter`.
+6. Click **Add permissions** → **Contents**, then set its access to **Read and write**. (Leave everything else alone.)
+7. Click **Generate token** and copy the token (it starts with `github_pat_`). You cannot see it again, so save it in
+   your password manager.
+
+### Step 3 — Create a Resend account (sends the "a grade system was changed" emails)
+
+1. Go to <https://resend.com> and sign up **with `d.r.jordens@uu.nl`**. This matters: for a free account without its
+   own domain, Resend only delivers to the address you signed up with.
+2. Confirm your email address using the message Resend sends you.
+3. In Resend choose **API Keys → Create API Key**, name it `ppe-converter`, set the permission to **Sending access**,
+   and click **Add**.
+4. Copy the key (it starts with `re_`) into your password manager.
+
+### Step 4 — Create a Cloudflare account (hosts the Worker)
+
+Go to <https://dash.cloudflare.com/sign-up>, sign up with the free plan and confirm your email address. You do not need
+to add a website or a credit card.
+
+### Step 5 — Deploy the Worker
+
+1. In VS Code open a terminal and go to the `worker` folder:
    ```bash
-   cd worker
-   npx wrangler login
-   npx wrangler secret put GITHUB_TOKEN
-   npx wrangler secret put RESEND_API_KEY
-   npx wrangler secret put EDIT_PASSWORD
-   npx wrangler deploy        # prints the Worker URL, e.g. https://ppe-converter-api.<you>.workers.dev
+   cd C:\Users\daanj\ppe-converter\worker
    ```
-   Check `GITHUB_REPO`, `ALLOWED_ORIGINS` and `ADMIN_EMAIL` in `worker/wrangler.toml` first.
-4. In the GitHub repository go to Settings → Secrets and variables → Actions → **Variables** and add `API_URL` with the
-   Worker URL (no trailing slash), then re-run the deploy workflow. Until `API_URL` is set, the button is disabled.
+2. Log in to Cloudflare. A browser window opens; click **Allow**:
+   ```bash
+   npx wrangler login
+   ```
+   (If it asks to install `wrangler`, press `y` and Enter.)
+3. Deploy:
+   ```bash
+   npx wrangler deploy
+   ```
+   - The first time, it asks you to choose a **workers.dev subdomain** (any name, for example `ppe-uu`). Type one and
+     press Enter.
+   - At the end it prints the address of your Worker, like
+     `https://ppe-converter-api.ppe-uu.workers.dev`. **Copy this address.**
+4. Check that it is running: open `<your Worker address>/api/health` in a browser, for example
+   `https://ppe-converter-api.ppe-uu.workers.dev/api/health`. You should see `{"ok":true}`.
 
-For local testing run `npm run dev` with `VITE_API_URL` set in a `.env.local` file, and put
-`ALLOWED_ORIGINS=http://localhost:5173` and a test `EDIT_PASSWORD` in `worker/.dev.vars` when running `npx wrangler dev`.
+### Step 6 — Give the Worker its secrets
+
+Still in the `worker` folder, run each command below. After pressing Enter it asks `Enter a secret value:`. Paste the
+value and press Enter (in a terminal you will not see what you paste; that is normal. In VS Code paste with
+**Ctrl+V** or right-click).
+
+```bash
+npx wrangler secret put GITHUB_TOKEN     # paste the token from step 2
+npx wrangler secret put RESEND_API_KEY   # paste the key from step 3
+npx wrangler secret put EDIT_PASSWORD    # paste the password from step 1
+```
+
+Each command should end with `Success! Uploaded secret ...`. You do not need to deploy again.
+
+### Step 7 — Tell the website where the Worker is
+
+1. Go to <https://github.com/DrJordens/ppe-converter/settings/variables/actions>
+   (repository **Settings → Secrets and variables → Actions → Variables** tab).
+2. Click **New repository variable**.
+3. **Name:** `API_URL` (exactly, capital letters).
+4. **Value:** the Worker address from step 5, **without** a slash at the end and **without** `/api/health`, for example
+   `https://ppe-converter-api.ppe-uu.workers.dev`.
+5. Click **Add variable**.
+6. The website only reads this variable when it is built, so rebuild it: go to the repository's **Actions** tab, click
+   the latest run of **Deploy to GitHub Pages**, and click **Re-run all jobs** (top right). Wait about one minute until
+   it shows a green check mark.
+
+### Step 8 — Test it
+
+1. Open <https://drjordens.github.io/ppe-converter/> and press **Ctrl+F5** to make sure you get the newest version.
+2. Choose any grade system. The **Corrigeer Cijfersysteem** button under it should now be clickable (not grey).
+3. Click it, enter the password from step 1, and click **Doorgaan**.
+4. Change **one** PPE value (for example 3,0 → 3,25), click **Opslaan**, read the warning, and click
+   **Ja, wijzigingen doorvoeren**. You should see a green message.
+5. Check that it really worked:
+   - You received an email at `d.r.jordens@uu.nl` that lists the change (also look in the spam folder the first time).
+   - On GitHub, the repository's commit list shows a new commit "Correctie cijfersysteem: …".
+   - After about a minute, the Actions tab shows a new green deploy.
+6. **Put the original value back** the same way (open the button again and change the value back), so the test does
+   not stay in your real data.
+
+### Step 9 — Share the password
+
+Give the password from step 1 to the colleagues who may correct grade systems, in person or by phone. Do not send it by
+email. They only need the website address; nothing has to be installed. Everyone else can keep using the tool without
+a password.
+
+### If something goes wrong
+
+| What you see | Likely cause and fix |
+|---|---|
+| The button is still grey | `API_URL` is missing or misspelled (step 7), or you did not re-run the deploy workflow afterwards, or your browser shows an old version (press Ctrl+F5). |
+| "Geen verbinding met de opslagservice" | The `API_URL` value is wrong. Open `<API_URL>/api/health` in a browser; it must show `{"ok":true}`. |
+| "Onjuist wachtwoord" | The password differs from the one stored in step 6. Run `npx wrangler secret put EDIT_PASSWORD` again and use the new one. |
+| "Bewerken is niet geconfigureerd" | `EDIT_PASSWORD` was not set or is shorter than 12 characters (step 6). |
+| "Niet toegestaan" | The website address is not listed in `ALLOWED_ORIGINS` in `worker/wrangler.toml` (it must be `https://drjordens.github.io`). Fix it and run `npx wrangler deploy` again. |
+| "Opslaan in de repository is mislukt" | The GitHub token is wrong, expired, or lacks **Contents: Read and write** on `ppe-converter` (step 2). Make a new token and run `npx wrangler secret put GITHUB_TOKEN`. |
+| "Dit cijfersysteem is intussen door iemand anders gewijzigd" | Two people edited the same system. Cancel, reload the page and try again. |
+| Saved, but no email | Check spam. With a free Resend account the email only arrives at the address you signed up with (step 3). The change itself is saved anyway. |
+| `npx wrangler deploy` complains about `ratelimits` | Remove the `[[ratelimits]]` block from `worker/wrangler.toml` and deploy again. The Worker works without it, but password guessing is then no longer rate limited. |
+| A change was saved but the site did not update | Open the Actions tab: the deploy probably failed its tests, so the previous version stays online. Open the failed run to see which test failed. |
+
+### Maintenance
+
+- **Change the password** (for example when someone leaves): run `npx wrangler secret put EDIT_PASSWORD` in the
+  `worker` folder, then tell the remaining colleagues. No website rebuild is needed.
+- **Renew the GitHub token** before it expires: repeat step 2, then run `npx wrangler secret put GITHUB_TOKEN`.
+- **Change the admin email** for notifications: edit `ADMIN_EMAIL` in `worker/wrangler.toml` (and keep the Resend
+  account address in line with it), then run `npx wrangler deploy`.
+- **Move to another website address** (for example a `uu.nl` address): put the new address in `ALLOWED_ORIGINS` in
+  `worker/wrangler.toml`, run `npx wrangler deploy`, and update `base` in `vite.config.ts`.
+
+### For developers: local testing
+
+Run `npm run dev` with `VITE_API_URL` set in a `.env.local` file, and put `ALLOWED_ORIGINS=http://localhost:5173` and a
+test `EDIT_PASSWORD` in `worker/.dev.vars` when running `npx wrangler dev` in the `worker` folder.
 
 ## Deployment
 

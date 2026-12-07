@@ -183,7 +183,7 @@ async function notifyAdmin(env: Env, system: GradeSystem, result: CommitResult):
     ...result.changes.map(line => `- ${line}`),
     '',
     `Tijdstip: ${new Date().toISOString()}`,
-    `Bekijk of draai de wijziging terug (Revert): ${result.commitUrl}`,
+    `Bekijk de wijziging op GitHub: ${result.commitUrl}`,
   ].join('\n')
 
   try {
