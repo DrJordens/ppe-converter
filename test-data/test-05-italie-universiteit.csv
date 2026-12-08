@@ -2,13 +2,14 @@
 # Systeem-ID:;italie-uni
 
 Vak;Cijfer;Verwacht PPE;Opmerkingen
-Matematica;30;5,0;
+Matematica con lode;30L;5,0;
+Matematica;30;4,5;
 Fisica;29;4,5;
-Chimica;28;4,0;
-Economia;27;3,5;
-Storia;26;3,0;
-Biologia;25;2,5;
-Lingua;24;2,0;
-Diritto;23;1,5;
-Informatica;20;1,0;
+Chimica;28;4,5;
+Economia;27;4,0;
+Storia;26;4,0;
+Biologia;25;3,75;
+Lingua;24;3,75;
+Diritto;23;3,5;
+Informatica;20;2,0;
 Filosofia;18;1,0;
