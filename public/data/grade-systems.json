@@ -1,6 +1,88 @@
 {
   "gradeSystems": [
     {
+      "id": "can1",
+      "country": "Canada",
+      "name": "Ontario High School",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "A+",
+          "min": 95,
+          "ppe": 5.0
+        },
+        {
+          "grade": "A",
+          "min": 87,
+          "ppe": 4.5
+        },
+        {
+          "grade": "A-",
+          "min": 80,
+          "ppe": 4.0
+        },
+        {
+          "grade": "B+",
+          "min": 77,
+          "ppe": 3.75
+        },
+        {
+          "grade": "B",
+          "min": 73,
+          "ppe": 3.5
+        },
+        {
+          "grade": "B-",
+          "min": 70,
+          "ppe": 3.25
+        },
+        {
+          "grade": "C+",
+          "min": 67,
+          "ppe": 2.5
+        },
+        {
+          "grade": "C",
+          "min": 63,
+          "ppe": 2.0
+        },
+        {
+          "grade": "D",
+          "min": 53,
+          "ppe": 1.0
+        },
+        {
+          "grade": "D-",
+          "min": 50,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "slov1",
+      "country": "Slovenië",
+      "name": "5-puntsschaal (secondary education)",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 3.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 2.0,
+          "ppe": 2.0
+        }
+      ]
+    },
+    {
       "id": "nl-vwo",
       "country": "Nederland",
       "name": "10-puntsschaal (VWO)",
@@ -311,47 +393,39 @@
     {
       "id": "de-durchschnittsnote",
       "country": "Duitsland",
-      "name": "Durchschnittsnote (1,0–6,0)",
+      "name": "Abiturzeugnis (1.0–4.0; Durchsnchnittsnote / Allgemeinen Hochschulreife)",
       "inverse": true,
       "conversions": [
         {
-          "min": 1.0,
+          "min": 1.3,
           "ppe": 5.0
         },
         {
-          "min": 1.2,
+          "min": 1.7,
           "ppe": 4.5
         },
         {
-          "min": 1.5,
+          "min": 2.3,
           "ppe": 4.0
         },
         {
-          "min": 1.7,
+          "min": 2.7,
           "ppe": 3.75
         },
         {
-          "min": 2.0,
+          "min": 3.0,
           "ppe": 3.5
         },
         {
-          "min": 2.2,
+          "min": 3.3,
           "ppe": 3.25
         },
         {
-          "min": 2.5,
-          "ppe": 3.0
-        },
-        {
-          "min": 2.7,
-          "ppe": 2.5
-        },
-        {
-          "min": 2.8,
+          "min": 3.7,
           "ppe": 2.0
         },
         {
-          "min": 2.9,
+          "min": 4.0,
           "ppe": 1.0
         }
       ]
@@ -359,11 +433,11 @@
     {
       "id": "de-punten",
       "country": "Duitsland",
-      "name": "Puntensysteem Abitur (0–15)",
+      "name": "Puntensysteem Gymnasium (max. 15 punten)",
       "inverse": false,
       "conversions": [
         {
-          "min": 13.0,
+          "min": 14.0,
           "ppe": 5.0
         },
         {
@@ -371,42 +445,34 @@
           "ppe": 4.5
         },
         {
-          "min": 11.0,
+          "min": 10.0,
           "ppe": 4.0
         },
         {
-          "min": 10.0,
+          "min": 9.0,
           "ppe": 3.75
         },
         {
-          "min": 9.0,
+          "min": 8.0,
           "ppe": 3.5
         },
         {
-          "min": 8.0,
+          "min": 7.0,
           "ppe": 3.25
         },
         {
-          "min": 7.0,
-          "ppe": 3.0
-        },
-        {
           "min": 6.0,
-          "ppe": 2.5
-        },
-        {
-          "min": 5.0,
           "ppe": 2.0
         },
         {
-          "min": 1.0,
+          "min": 5.0,
           "ppe": 1.0
         }
       ]
     },
     {
       "id": "franstalig-20",
-      "country": "Franstalig",
+      "country": "Franstalige landen",
       "name": "20-puntsschaal",
       "inverse": false,
       "conversions": [
@@ -501,89 +567,29 @@
       ]
     },
     {
-      "id": "italie-100",
-      "country": "Italië",
-      "name": "100-puntsschaal",
-      "inverse": false,
-      "conversions": [
-        {
-          "min": 97.0,
-          "ppe": 4.5
-        },
-        {
-          "min": 92.5,
-          "ppe": 4.0
-        },
-        {
-          "min": 87.5,
-          "ppe": 3.75
-        },
-        {
-          "min": 85.0,
-          "ppe": 3.5
-        },
-        {
-          "min": 80.0,
-          "ppe": 3.25
-        },
-        {
-          "min": 75.0,
-          "ppe": 3.0
-        },
-        {
-          "min": 70.0,
-          "ppe": 2.5
-        },
-        {
-          "min": 60.0,
-          "ppe": 2.0
-        },
-        {
-          "min": 1.0,
-          "ppe": 1.0
-        }
-      ]
-    },
-    {
       "id": "italie-10",
       "country": "Italië",
       "name": "10-puntsschaal",
       "inverse": false,
       "conversions": [
         {
-          "min": 9.7,
+          "min": 10,
+          "ppe": 5
+        },
+        {
+          "min": 9,
           "ppe": 4.5
         },
         {
-          "min": 9.5,
-          "ppe": 4.0
-        },
-        {
-          "min": 8.8,
-          "ppe": 3.75
-        },
-        {
-          "min": 8.5,
+          "min": 8,
           "ppe": 3.5
         },
         {
-          "min": 8.0,
-          "ppe": 3.25
-        },
-        {
-          "min": 7.5,
-          "ppe": 3.0
-        },
-        {
-          "min": 7.0,
-          "ppe": 2.5
-        },
-        {
-          "min": 6.0,
+          "min": 7,
           "ppe": 2.0
         },
         {
-          "min": 1.0,
+          "min": 6,
           "ppe": 1.0
         }
       ]
@@ -591,44 +597,36 @@
     {
       "id": "italie-uni",
       "country": "Italië",
-      "name": "Universitaire schaal (18–30)",
+      "name": "Universitaire schaal (t/m 30L)",
       "inverse": false,
       "conversions": [
         {
-          "min": 30.0,
+          "grade": "30L",
           "ppe": 5.0
         },
         {
-          "min": 29.0,
+          "min": 28.0,
           "ppe": 4.5
         },
         {
-          "min": 28.0,
+          "min": 26.0,
           "ppe": 4.0
         },
         {
-          "min": 27.0,
-          "ppe": 3.5
-        },
-        {
-          "min": 26.0,
-          "ppe": 3.0
-        },
-        {
-          "min": 25.0,
-          "ppe": 2.5
-        },
-        {
           "min": 24.0,
-          "ppe": 2.0
-        },
-        {
-          "min": 23.0,
-          "ppe": 1.5
+          "ppe": 3.75
         },
         {
           "min": 22.0,
-          "ppe": 1.0
+          "ppe": 3.5
+        },
+        {
+          "min": 21.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 20.0,
+          "ppe": 2.0
         },
         {
           "min": 18.0,
@@ -1277,9 +1275,9 @@
       ]
     },
     {
-      "id": "ierland",
+      "id": "ierland1",
       "country": "Ierland",
-      "name": "Percentage",
+      "name": "Junior Certificate",
       "inverse": false,
       "conversions": [
         {
@@ -1301,6 +1299,82 @@
         {
           "min": 20.0,
           "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ierland2",
+      "country": "Ierland",
+      "name": "Leaving Certificate - 2017+ (H/O/F; H = Higher, O = Ordinary, F = Foundation)",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "1",
+          "min": 90.0,
+          "ppe": 4.5
+        },        
+        {
+          "grade": "2",
+          "min": 80.0,
+          "ppe": 4.0
+        },
+        {
+          "grade": "3",
+          "min": 70.0,
+          "ppe": 3.5
+        },
+        {
+          "grade": "4",
+          "min": 60.0,
+          "ppe": 3.25
+        },
+        {
+          "grade": "5",
+          "min": 50.0,
+          "ppe": 3.5
+        },
+        {
+          "grade": "6",
+          "min": 40.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "ierland3",
+      "country": "Ierland",
+      "name": "Higher Education (Honours - Percentage)",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "I",
+          "min": 70,
+          "ppe": 4.5
+        },        
+        {
+          "grade": "II.1",
+          "min": 60,
+          "ppe": 3.75
+        },
+        {
+          "grade": "2.1",
+          "min": 60,
+          "ppe": 3.75
+        },
+        {
+          "grade": "II.2",
+          "min": 50,
+          "ppe": 3.5
+        },
+        {
+          "grade": "2.2",
+          "min": 50,
+          "ppe": 3.5
+        },
+        {
+          "grade": "III",
+          "min": 40,
+          "ppe": 2.0
         }
       ]
     },
@@ -2103,26 +2177,31 @@
     {
       "id": "uk-gcse-nummer",
       "country": "Verenigd Koninkrijk",
-      "name": "GCSE/IGCSE (1–9)",
+      "name": "GCSE/IGCSE (1–9 en letter)",
       "inverse": false,
       "conversions": [
         {
+          "grade": "A*",
           "min": 9.0,
           "ppe": 5.0
         },
         {
+          "grade": "A",
           "min": 8.0,
           "ppe": 4.5
         },
         {
+          "grade": "B",
           "min": 7.0,
           "ppe": 4.0
         },
         {
+          "grade": "C",
           "min": 6.0,
           "ppe": 3.5
         },
         {
+          "grade": "D",
           "min": 5.0,
           "ppe": 3.25
         },
@@ -2135,47 +2214,13 @@
           "ppe": 2.5
         },
         {
+          "grade": "E",
           "min": 2.0,
           "ppe": 2.0
         },
         {
-          "min": 1.0,
-          "ppe": 1.0
-        }
-      ]
-    },
-    {
-      "id": "uk-gcse-letters",
-      "country": "Verenigd Koninkrijk",
-      "name": "GCSE/IGCSE (letter)",
-      "inverse": false,
-      "conversions": [
-        {
-          "grade": "A*",
-          "ppe": 5.0
-        },
-        {
-          "grade": "A",
-          "ppe": 4.5
-        },
-        {
-          "grade": "B",
-          "ppe": 4.0
-        },
-        {
-          "grade": "C",
-          "ppe": 3.5
-        },
-        {
-          "grade": "D",
-          "ppe": 3.25
-        },
-        {
-          "grade": "E",
-          "ppe": 2.0
-        },
-        {
           "grade": "F",
+          "min": 1.0,
           "ppe": 1.0
         },
         {
@@ -2184,6 +2229,7 @@
         }
       ]
     },
+
     {
       "id": "uk-percentage",
       "country": "Verenigd Koninkrijk",
@@ -2247,7 +2293,7 @@
     {
       "id": "china-five-l",
       "country": "China",
-      "name": "Five-Scale (standard letter)",
+      "name": "Five-Scale (standard letter en schaal)",
       "inverse": false,
       "conversions": [
         {
@@ -2273,28 +2319,33 @@
       ]
     },
     {
-      "id": "igcse-nummer",
-      "country": "Wereldwijd",
-      "name": "IGCSE (1–9)",
+      "id": "igcse",
+      "country": "Internationaal",
+      "name": "IGCSE (1-9 en letter)",
       "inverse": false,
       "conversions": [
         {
+          "grade": "A*",
           "min": 9.0,
           "ppe": 5.0
         },
         {
+          "grade": "A",
           "min": 8.0,
           "ppe": 4.5
         },
         {
+          "grade": "B",
           "min": 7.0,
           "ppe": 4.0
         },
         {
+          "grade": "C",
           "min": 6.0,
           "ppe": 3.5
         },
         {
+          "grade": "D",
           "min": 5.0,
           "ppe": 3.25
         },
@@ -2307,47 +2358,13 @@
           "ppe": 2.5
         },
         {
+          "grade": "E",
           "min": 2.0,
           "ppe": 2.0
         },
         {
-          "min": 1.0,
-          "ppe": 1.0
-        }
-      ]
-    },
-    {
-      "id": "igcse-letters",
-      "country": "Wereldwijd",
-      "name": "IGCSE (letter)",
-      "inverse": false,
-      "conversions": [
-        {
-          "grade": "A*",
-          "ppe": 5.0
-        },
-        {
-          "grade": "A",
-          "ppe": 4.5
-        },
-        {
-          "grade": "B",
-          "ppe": 4.0
-        },
-        {
-          "grade": "C",
-          "ppe": 3.5
-        },
-        {
-          "grade": "D",
-          "ppe": 3.25
-        },
-        {
-          "grade": "E",
-          "ppe": 2.0
-        },
-        {
           "grade": "F",
+          "min": 1.0,
           "ppe": 1.0
         },
         {
@@ -2355,6 +2372,31 @@
           "ppe": 1.0
         }
       ]
+    },
+    {
+      "id": "bosnia1",
+      "country": "Bosnië en Herzegovina",
+      "name": "Schaal (1-5) ",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 5.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 4.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 3.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 2.0,
+          "ppe": 2.0
+        }
+      ]
     }
+
   ]
 }
