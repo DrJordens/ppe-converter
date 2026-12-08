@@ -106,7 +106,6 @@ describe('convertGrade', () => {
       id: 'test-range',
       country: 'Test',
       name: 'Test',
-      type: 'range',
       inverse: false,
       conversions: [
         { min: 0, max: 49, ppe: 1.0 },
@@ -116,6 +115,38 @@ describe('convertGrade', () => {
     expect(convertGrade('49', range)).toBe(1.0)
     expect(convertGrade('50', range)).toBe(3.0)
     expect(convertGrade('101', range)).toBeNull()
+  })
+
+  it('supports exact and numeric equivalencies in the same row', () => {
+    const chinese: GradeSystem = {
+      id: 'china-five-scale',
+      country: 'China',
+      name: 'Five-Scale',
+      inverse: false,
+      conversions: [
+        { grade: 'A', min: 90, ppe: 4.5 },
+        { grade: 'B', min: 80, ppe: 4.0 },
+      ],
+    }
+    expect(convertGrade('A', chinese)).toBe(4.5)
+    expect(convertGrade('95', chinese)).toBe(4.5)
+    expect(convertGrade('85', chinese)).toBe(4.0)
+  })
+
+  it('prefers exact grades and bounded ranges over threshold fallbacks', () => {
+    const mixed: GradeSystem = {
+      id: 'mixed',
+      country: 'Test',
+      name: 'Mixed',
+      inverse: false,
+      conversions: [
+        { min: 0, ppe: 1.0 },
+        { grade: '90', min: 90, max: 100, ppe: 4.5 },
+      ],
+    }
+    expect(convertGrade('90', mixed)).toBe(4.5)
+    expect(convertGrade('95', mixed)).toBe(4.5)
+    expect(convertGrade('101', mixed)).toBe(1.0)
   })
 })
 

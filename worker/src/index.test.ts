@@ -195,7 +195,6 @@ describe('worker: saving a correction', () => {
 describe('worker: rejecting bad requests', () => {
   it.each([
     ['invalid PPE value', () => ({ previous: vwo, updated: withPpe(vwo, 0, 2.2) })],
-    ['changed system type', () => ({ previous: vwo, updated: { ...vwo, type: 'exact' } })],
     ['changed system name', () => ({ previous: vwo, updated: { ...vwo, name: 'Other' } })],
     ['no changes', () => ({ previous: vwo, updated: vwo })],
     ['missing body fields', () => ({})],

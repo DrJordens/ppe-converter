@@ -269,7 +269,7 @@ function App() {
             )}
             {hasInvalidWeights && (
               <p className="mt-3 text-sm text-red-600">
-                Vul bij &ldquo;Hoe vaak meetellen?&rdquo; een getal in van 0 of hoger (bijvoorbeeld 1 of 1,5).
+                Vul bij &ldquo;Hoe vaak meetellen?&rdquo; een getal in van 0 of hoger (bijvoorbeeld 1, 2, 1.25 of 2,5).
               </p>
             )}
             {nothingCounts && (

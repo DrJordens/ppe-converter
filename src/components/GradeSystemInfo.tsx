@@ -25,32 +25,21 @@ export function GradeSystemInfo({ system }: Props) {
           </tr>
         </thead>
         <tbody>
-          {system.type === 'exact'
-            ? system.conversions.map((c, i) => (
-                <tr key={i} className="border-b border-gray-200 last:border-0">
-                  <td className="py-1 pr-4 text-gray-700">{c.grade}</td>
-                  <td className="py-1 text-gray-700">{formatPPE(c.ppe)}</td>
-                </tr>
-              ))
-            : system.type === 'range'
-            ? system.conversions.map((c, i) => (
-                <tr key={i} className="border-b border-gray-200 last:border-0">
-                  <td className="py-1 pr-4 text-gray-700">
-                    {formatNumber(c.min)} – {formatNumber(c.max)}
-                  </td>
-                  <td className="py-1 text-gray-700">{formatPPE(c.ppe)}</td>
-                </tr>
-              ))
-            // threshold: show sorted by PPE descending (best first)
-            : [...system.conversions]
-                .sort((a, b) => b.ppe - a.ppe)
-                .map((c, i) => (
-                  <tr key={i} className="border-b border-gray-200 last:border-0">
-                    <td className="py-1 pr-4 text-gray-700">≥ {formatNumber(c.min)}</td>
-                    <td className="py-1 text-gray-700">{formatPPE(c.ppe)}</td>
-                  </tr>
-                ))
-          }
+          {[...system.conversions].sort((a, b) => b.ppe - a.ppe).map((c, i) => {
+            const labels: string[] = []
+            if (c.grade !== undefined) labels.push(c.grade)
+            if (c.min !== undefined && c.max !== undefined) {
+              labels.push(`${formatNumber(c.min)} – ${formatNumber(c.max)}`)
+            } else if (c.min !== undefined) {
+              labels.push(`≥ ${formatNumber(c.min)}`)
+            }
+            return (
+              <tr key={i} className="border-b border-gray-200 last:border-0">
+                <td className="py-1 pr-4 text-gray-700">{labels.join(' / ')}</td>
+                <td className="py-1 text-gray-700">{formatPPE(c.ppe)}</td>
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </div>

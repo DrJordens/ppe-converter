@@ -4,7 +4,6 @@
       "id": "nl-vwo",
       "country": "Nederland",
       "name": "10-puntsschaal (VWO)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -53,7 +52,6 @@
       "id": "usa-gpa",
       "country": "Verenigde Staten",
       "name": "GPA (4,0-schaal)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -98,7 +96,6 @@
       "id": "usa-letters",
       "country": "Verenigde Staten",
       "name": "Letters",
-      "type": "exact",
       "inverse": false,
       "conversions": [
         {
@@ -143,7 +140,6 @@
       "id": "usa-percentage",
       "country": "Verenigde Staten",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -168,7 +164,6 @@
       "id": "ib-totaal",
       "country": "Internationaal",
       "name": "International Baccalaureate (totaalscore)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -217,7 +212,6 @@
       "id": "ib-per-vak",
       "country": "Internationaal",
       "name": "International Baccalaureate (per vak, 1–6)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -242,7 +236,6 @@
       "id": "belgie-100",
       "country": "België",
       "name": "100-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -291,7 +284,6 @@
       "id": "belgie-20",
       "country": "België",
       "name": "20-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -320,7 +312,6 @@
       "id": "de-durchschnittsnote",
       "country": "Duitsland",
       "name": "Durchschnittsnote (1,0–6,0)",
-      "type": "threshold",
       "inverse": true,
       "conversions": [
         {
@@ -369,7 +360,6 @@
       "id": "de-punten",
       "country": "Duitsland",
       "name": "Puntensysteem Abitur (0–15)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -418,7 +408,6 @@
       "id": "franstalig-20",
       "country": "Franstalig",
       "name": "20-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -467,7 +456,6 @@
       "id": "turkije-5",
       "country": "Turkije",
       "name": "5-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -492,7 +480,6 @@
       "id": "turkije-percentage",
       "country": "Turkije",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -517,7 +504,6 @@
       "id": "italie-100",
       "country": "Italië",
       "name": "100-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -562,7 +548,6 @@
       "id": "italie-10",
       "country": "Italië",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -607,7 +592,6 @@
       "id": "italie-uni",
       "country": "Italië",
       "name": "Universitaire schaal (18–30)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -656,7 +640,6 @@
       "id": "albanie",
       "country": "Albanië",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -689,7 +672,6 @@
       "id": "australie",
       "country": "Australië",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -714,7 +696,6 @@
       "id": "oostenrijk",
       "country": "Oostenrijk",
       "name": "5-puntsschaal (1 is best)",
-      "type": "threshold",
       "inverse": true,
       "conversions": [
         {
@@ -743,7 +724,6 @@
       "id": "brazilie",
       "country": "Brazilië",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -768,7 +748,6 @@
       "id": "bulgarije",
       "country": "Bulgarije",
       "name": "6-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -789,7 +768,6 @@
       "id": "colombia",
       "country": "Colombia",
       "name": "5-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -814,7 +792,6 @@
       "id": "cyprus-grieks",
       "country": "Cyprus",
       "name": "Grieks systeem (percentage)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -839,7 +816,6 @@
       "id": "cyprus-turks",
       "country": "Cyprus",
       "name": "Turks systeem (10-puntsschaal)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -864,7 +840,6 @@
       "id": "egypte",
       "country": "Egypte",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -893,7 +868,6 @@
       "id": "finland-10",
       "country": "Finland",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -922,7 +896,6 @@
       "id": "finland-7",
       "country": "Finland",
       "name": "7-puntsschaal (cijfer)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -955,7 +928,6 @@
       "id": "finland-7-letter",
       "country": "Finland",
       "name": "7-puntsschaal (Latijns letter)",
-      "type": "exact",
       "inverse": false,
       "conversions": [
         {
@@ -988,7 +960,6 @@
       "id": "georgie",
       "country": "Georgië",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1017,7 +988,6 @@
       "id": "griekenland-20",
       "country": "Griekenland",
       "name": "20-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1046,7 +1016,6 @@
       "id": "griekenland-10",
       "country": "Griekenland",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1071,7 +1040,6 @@
       "id": "griekenland-100",
       "country": "Griekenland",
       "name": "100-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1096,7 +1064,6 @@
       "id": "hongarije",
       "country": "Hongarije",
       "name": "5-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1121,7 +1088,6 @@
       "id": "india-percentage",
       "country": "India",
       "name": "Percentage (slaaggrens ≥30)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1150,7 +1116,6 @@
       "id": "india-percentage-40",
       "country": "India",
       "name": "Percentage (slaaggrens ≥40)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1179,7 +1144,6 @@
       "id": "india-letters",
       "country": "India",
       "name": "Lettergraden",
-      "type": "exact",
       "inverse": false,
       "conversions": [
         {
@@ -1216,7 +1180,6 @@
       "id": "india-10",
       "country": "India",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1253,7 +1216,6 @@
       "id": "indonesie-10",
       "country": "Indonesië",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1286,7 +1248,6 @@
       "id": "indonesie-100",
       "country": "Indonesië",
       "name": "100-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1319,7 +1280,6 @@
       "id": "ierland",
       "country": "Ierland",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1348,7 +1308,6 @@
       "id": "israel",
       "country": "Israël",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1373,7 +1332,6 @@
       "id": "japan",
       "country": "Japan",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1394,7 +1352,6 @@
       "id": "letland",
       "country": "Letland",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1431,7 +1388,6 @@
       "id": "libanon-100",
       "country": "Libanon",
       "name": "100-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1460,7 +1416,6 @@
       "id": "libanon-20",
       "country": "Libanon",
       "name": "20-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1493,7 +1448,6 @@
       "id": "litouwen-10",
       "country": "Litouwen",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1522,7 +1476,6 @@
       "id": "litouwen-100",
       "country": "Litouwen",
       "name": "100-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1559,7 +1512,6 @@
       "id": "luxemburg-60",
       "country": "Luxemburg",
       "name": "60-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1588,7 +1540,6 @@
       "id": "luxemburg-20",
       "country": "Luxemburg",
       "name": "20-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1617,7 +1568,6 @@
       "id": "macedonie",
       "country": "Noord-Macedonië",
       "name": "5-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1642,7 +1592,6 @@
       "id": "malawi",
       "country": "Malawi",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1663,7 +1612,6 @@
       "id": "mexico-60",
       "country": "Mexico",
       "name": "Percentage (slaaggrens ≥60)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1688,7 +1636,6 @@
       "id": "mexico-70",
       "country": "Mexico",
       "name": "Percentage (slaaggrens ≥70)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1713,7 +1660,6 @@
       "id": "myanmar",
       "country": "Myanmar",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1738,7 +1684,6 @@
       "id": "nz",
       "country": "Nieuw-Zeeland",
       "name": "Achievementschaal (1–9)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1759,7 +1704,6 @@
       "id": "nz-letters",
       "country": "Nieuw-Zeeland",
       "name": "Lettergraden",
-      "type": "exact",
       "inverse": false,
       "conversions": [
         {
@@ -1780,7 +1724,6 @@
       "id": "noorwegen",
       "country": "Noorwegen",
       "name": "6-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1809,7 +1752,6 @@
       "id": "polen",
       "country": "Polen",
       "name": "6-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1842,7 +1784,6 @@
       "id": "portugal",
       "country": "Portugal",
       "name": "20-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1871,7 +1812,6 @@
       "id": "roemenie",
       "country": "Roemenië",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1900,7 +1840,6 @@
       "id": "rusland",
       "country": "Rusland",
       "name": "5-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1925,7 +1864,6 @@
       "id": "europees-baccalaureaat",
       "country": "Europees",
       "name": "European Baccalaureate (EB)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1962,7 +1900,6 @@
       "id": "servie",
       "country": "Servië",
       "name": "5-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -1987,7 +1924,6 @@
       "id": "slowakije",
       "country": "Slowakije",
       "name": "5-puntsschaal (1 is best)",
-      "type": "threshold",
       "inverse": true,
       "conversions": [
         {
@@ -2012,7 +1948,6 @@
       "id": "korea",
       "country": "Zuid-Korea",
       "name": "Rangschikking (1–9)",
-      "type": "threshold",
       "inverse": true,
       "conversions": [
         {
@@ -2045,7 +1980,6 @@
       "id": "spanje",
       "country": "Spanje",
       "name": "10-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -2078,7 +2012,6 @@
       "id": "zweden",
       "country": "Zweden",
       "name": "Lettergraden",
-      "type": "exact",
       "inverse": false,
       "conversions": [
         {
@@ -2111,7 +2044,6 @@
       "id": "zwitserland",
       "country": "Zwitserland",
       "name": "6-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -2140,7 +2072,6 @@
       "id": "syrie",
       "country": "Syrië",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -2173,7 +2104,6 @@
       "id": "uk-gcse-nummer",
       "country": "Verenigd Koninkrijk",
       "name": "GCSE/IGCSE (1–9)",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -2218,7 +2148,6 @@
       "id": "uk-gcse-letters",
       "country": "Verenigd Koninkrijk",
       "name": "GCSE/IGCSE (letter)",
-      "type": "exact",
       "inverse": false,
       "conversions": [
         {
@@ -2259,7 +2188,6 @@
       "id": "uk-percentage",
       "country": "Verenigd Koninkrijk",
       "name": "Percentage",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -2296,7 +2224,6 @@
       "id": "venezuela",
       "country": "Venezuela",
       "name": "20-puntsschaal",
-      "type": "threshold",
       "inverse": false,
       "conversions": [
         {
@@ -2313,6 +2240,118 @@
         },
         {
           "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "china-five-l",
+      "country": "China",
+      "name": "Five-Scale (standard letter)",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "A",
+          "min": 90.0,
+          "ppe": 4.5
+        },
+        {
+          "grade": "B",
+          "min": 80.0,
+          "ppe": 3.5
+        },
+        {
+          "grade": "C",
+          "min": 70.0,
+          "ppe": 2.0
+        },
+        {
+          "grade": "D",
+          "min": 60.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "igcse-nummer",
+      "country": "Wereldwijd",
+      "name": "IGCSE (1–9)",
+      "inverse": false,
+      "conversions": [
+        {
+          "min": 9.0,
+          "ppe": 5.0
+        },
+        {
+          "min": 8.0,
+          "ppe": 4.5
+        },
+        {
+          "min": 7.0,
+          "ppe": 4.0
+        },
+        {
+          "min": 6.0,
+          "ppe": 3.5
+        },
+        {
+          "min": 5.0,
+          "ppe": 3.25
+        },
+        {
+          "min": 4.0,
+          "ppe": 3.0
+        },
+        {
+          "min": 3.0,
+          "ppe": 2.5
+        },
+        {
+          "min": 2.0,
+          "ppe": 2.0
+        },
+        {
+          "min": 1.0,
+          "ppe": 1.0
+        }
+      ]
+    },
+    {
+      "id": "igcse-letters",
+      "country": "Wereldwijd",
+      "name": "IGCSE (letter)",
+      "inverse": false,
+      "conversions": [
+        {
+          "grade": "A*",
+          "ppe": 5.0
+        },
+        {
+          "grade": "A",
+          "ppe": 4.5
+        },
+        {
+          "grade": "B",
+          "ppe": 4.0
+        },
+        {
+          "grade": "C",
+          "ppe": 3.5
+        },
+        {
+          "grade": "D",
+          "ppe": 3.25
+        },
+        {
+          "grade": "E",
+          "ppe": 2.0
+        },
+        {
+          "grade": "F",
+          "ppe": 1.0
+        },
+        {
+          "grade": "G",
           "ppe": 1.0
         }
       ]

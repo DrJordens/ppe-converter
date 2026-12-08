@@ -69,14 +69,9 @@ export function EditGradeSystemDialog({ system, onSave, onSaved, onClose }: Prop
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-300 text-left text-gray-500">
-                {system.type === 'exact' && <th className="pb-1 pr-3 font-medium">Cijfer / letter</th>}
-                {system.type === 'threshold' && <th className="pb-1 pr-3 font-medium">Vanaf cijfer (≥)</th>}
-                {system.type === 'range' && (
-                  <>
-                    <th className="pb-1 pr-3 font-medium">Minimum</th>
-                    <th className="pb-1 pr-3 font-medium">Maximum</th>
-                  </>
-                )}
+                <th className="pb-1 pr-3 font-medium">Cijfer / letter</th>
+                <th className="pb-1 pr-3 font-medium">Minimum / vanaf (≥)</th>
+                <th className="pb-1 pr-3 font-medium">Maximum</th>
                 <th className="pb-1 pr-3 font-medium">PPE</th>
                 <th className="pb-1 w-10"><span className="sr-only">Verwijderen</span></th>
               </tr>
@@ -84,38 +79,32 @@ export function EditGradeSystemDialog({ system, onSave, onSaved, onClose }: Prop
             <tbody>
               {rows.map((row, i) => (
                 <tr key={i} className="border-b border-gray-100">
-                  {system.type === 'exact' && (
-                    <td className="py-1 pr-3">
-                      <input
-                        className={inputClass}
-                        value={row.grade}
-                        onChange={e => updateRow(i, { grade: e.target.value })}
-                        aria-label={`Rij ${i + 1}: cijfer of letter`}
-                      />
-                    </td>
-                  )}
-                  {system.type !== 'exact' && (
-                    <td className="py-1 pr-3">
-                      <input
-                        className={inputClass}
-                        inputMode="decimal"
-                        value={row.min}
-                        onChange={e => updateRow(i, { min: e.target.value })}
-                        aria-label={`Rij ${i + 1}: ${system.type === 'range' ? 'minimum' : 'vanaf cijfer'}`}
-                      />
-                    </td>
-                  )}
-                  {system.type === 'range' && (
-                    <td className="py-1 pr-3">
-                      <input
-                        className={inputClass}
-                        inputMode="decimal"
-                        value={row.max}
-                        onChange={e => updateRow(i, { max: e.target.value })}
-                        aria-label={`Rij ${i + 1}: maximum`}
-                      />
-                    </td>
-                  )}
+                  <td className="py-1 pr-3">
+                    <input
+                      className={inputClass}
+                      value={row.grade}
+                      onChange={e => updateRow(i, { grade: e.target.value })}
+                      aria-label={`Rij ${i + 1}: cijfer of letter`}
+                    />
+                  </td>
+                  <td className="py-1 pr-3">
+                    <input
+                      className={inputClass}
+                      inputMode="decimal"
+                      value={row.min}
+                      onChange={e => updateRow(i, { min: e.target.value })}
+                      aria-label={`Rij ${i + 1}: minimum of vanaf cijfer`}
+                    />
+                  </td>
+                  <td className="py-1 pr-3">
+                    <input
+                      className={inputClass}
+                      inputMode="decimal"
+                      value={row.max}
+                      onChange={e => updateRow(i, { max: e.target.value })}
+                      aria-label={`Rij ${i + 1}: maximum`}
+                    />
+                  </td>
                   <td className="py-1 pr-3">
                     <select
                       className={inputClass}

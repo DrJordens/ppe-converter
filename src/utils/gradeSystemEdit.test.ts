@@ -36,7 +36,7 @@ describe('validateSystem', () => {
 
   it('rejects overlapping ranges and inverted ranges', () => {
     const range: GradeSystem = {
-      id: 'r', country: 'T', name: 'T', type: 'range', inverse: false,
+      id: 'r', country: 'T', name: 'T', inverse: false,
       conversions: [{ min: 0, max: 50, ppe: 1 }, { min: 50, max: 100, ppe: 3 }],
     }
     expect(validateSystem(range).join(' ')).toContain('overlappen')
@@ -46,6 +46,19 @@ describe('validateSystem', () => {
   it('treats exact grades case-insensitively for duplicates', () => {
     const usa = systemById('usa-letters')
     expect(validateSystem({ ...usa, conversions: [{ grade: 'A', ppe: 4.5 }, { grade: 'a', ppe: 4 }] })).toHaveLength(1)
+  })
+
+  it('accepts a grade and numeric threshold as equivalents in one row', () => {
+    const system: GradeSystem = {
+      id: 'china-five-scale', country: 'China', name: 'Five-Scale', inverse: false,
+      conversions: [{ grade: 'A', min: 90, ppe: 4.5 }],
+    }
+    expect(validateSystem(system)).toEqual([])
+  })
+
+  it('requires each row to have at least one matcher', () => {
+    const vwo = systemById('nl-vwo')
+    expect(validateSystem({ ...vwo, conversions: [{ ppe: 4.5 }] }).join(' ')).toContain('cijfer/letter')
   })
 })
 
@@ -64,7 +77,7 @@ describe('draft conversion', () => {
     rows[3] = { ...rows[3], min: '7,3', ppe: '3.5' }
     const { system, errors } = draftToSystem(vwo, rows)
     expect(errors).toEqual([])
-    expect(system?.conversions.find(c => 'min' in c && c.min === 7.3)?.ppe).toBe(3.5)
+    expect(system?.conversions.find(c => c.min === 7.3)?.ppe).toBe(3.5)
   })
 
   it('reports unparsable fields and missing PPE', () => {
@@ -81,6 +94,17 @@ describe('draft conversion', () => {
     expect(parseStrictNumber('7.5')).toBe(7.5)
     expect(parseStrictNumber('7.5.1')).toBeNull()
     expect(parseStrictNumber('')).toBeNull()
+  })
+
+  it('round-trips exact and threshold matchers on the same row', () => {
+    const system: GradeSystem = {
+      id: 'mixed', country: 'Test', name: 'Mixed', inverse: false,
+      conversions: [{ grade: 'A', min: 90, ppe: 4.5 }],
+    }
+    expect(draftToSystem(system, toDraft(system))).toEqual({
+      system: normalizeSystem(system),
+      errors: [],
+    })
   })
 })
 

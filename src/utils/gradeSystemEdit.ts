@@ -41,12 +41,16 @@ export function parseStrictNumber(input: string): number | null {
   return isFiniteNumber(num) ? num : null
 }
 
-// Threshold systems are stored best-first (highest minimum first), like the shipped data file
+// Numeric matchers are stored highest-first; exact-only rows retain their relative order.
 export function normalizeSystem(system: GradeSystem): GradeSystem {
-  if (system.type === 'threshold') {
-    return { ...system, conversions: [...system.conversions].sort((a, b) => b.min - a.min) }
+  return {
+    ...system,
+    conversions: [...system.conversions].sort((a, b) => {
+      if (a.min === undefined) return b.min === undefined ? 0 : 1
+      if (b.min === undefined) return -1
+      return b.min - a.min
+    }),
   }
-  return system
 }
 
 // Structural check of a (possibly untrusted) grade system plus cross-row rules.
@@ -61,9 +65,6 @@ export function validateSystem(value: unknown): string[] {
     }
   }
   if (typeof value.inverse !== 'boolean') errors.push('Veld "inverse" ontbreekt.')
-  if (value.type !== 'threshold' && value.type !== 'range' && value.type !== 'exact') {
-    errors.push('Onbekend type cijfersysteem.')
-  }
   if (!Array.isArray(value.conversions)) return [...errors, 'De conversietabel ontbreekt.']
 
   const rows = value.conversions
@@ -71,7 +72,8 @@ export function validateSystem(value: unknown): string[] {
   if (rows.length > MAX_ROWS) errors.push(`Het cijfersysteem mag maximaal ${MAX_ROWS} rijen bevatten.`)
   if (errors.length > 0) return errors
 
-  const seen = new Set<string>()
+  const seenGrades = new Set<string>()
+  const seenThresholds = new Set<string>()
   const ranges: { min: number; max: number; n: number }[] = []
 
   rows.forEach((row: unknown, index) => {
@@ -82,42 +84,48 @@ export function validateSystem(value: unknown): string[] {
     }
     if (!isPPE(row.ppe)) errors.push(`Rij ${n}: kies een geldige PPE-waarde.`)
 
-    if (value.type === 'exact') {
+    if ('grade' in row) {
       const grade = row.grade
       if (typeof grade !== 'string' || grade.trim() === '') {
         errors.push(`Rij ${n}: vul een cijfer of letter in.`)
       } else if (grade !== grade.trim() || grade.length > MAX_GRADE_LENGTH) {
         errors.push(`Rij ${n}: cijfer/letter mag geen spaties aan de randen hebben en maximaal ${MAX_GRADE_LENGTH} tekens bevatten.`)
-      } else if (seen.has(grade.toLowerCase())) {
+      } else if (seenGrades.has(grade.toLowerCase())) {
         errors.push(`Rij ${n}: "${grade}" komt meer dan één keer voor.`)
       } else {
-        seen.add(grade.toLowerCase())
+        seenGrades.add(grade.toLowerCase())
       }
-    } else if (value.type === 'threshold') {
+    }
+
+    if ('min' in row) {
       if (!isFiniteNumber(row.min)) {
-        errors.push(`Rij ${n}: vul een geldig getal in bij "vanaf cijfer".`)
-      } else if (seen.has(String(row.min))) {
+        errors.push(`Rij ${n}: vul een geldig getal in bij minimum.`)
+      } else if ('max' in row) {
+        if (!isFiniteNumber(row.max)) {
+          errors.push(`Rij ${n}: vul een geldig getal in bij maximum.`)
+        } else if (row.min > row.max) {
+          errors.push(`Rij ${n}: het minimum mag niet hoger zijn dan het maximum.`)
+        } else {
+          ranges.push({ min: row.min, max: row.max, n })
+        }
+      } else if (seenThresholds.has(String(row.min))) {
         errors.push(`Rij ${n}: ondergrens ${formatNumber(row.min)} komt meer dan één keer voor.`)
       } else {
-        seen.add(String(row.min))
+        seenThresholds.add(String(row.min))
       }
-    } else if (value.type === 'range') {
-      if (!isFiniteNumber(row.min) || !isFiniteNumber(row.max)) {
-        errors.push(`Rij ${n}: vul geldige getallen in voor minimum en maximum.`)
-      } else if (row.min > row.max) {
-        errors.push(`Rij ${n}: het minimum mag niet hoger zijn dan het maximum.`)
-      } else {
-        ranges.push({ min: row.min, max: row.max, n })
-      }
+    } else if ('max' in row) {
+      errors.push(`Rij ${n}: een maximum heeft ook een minimum nodig.`)
+    }
+
+    if (!('grade' in row) && !('min' in row)) {
+      errors.push(`Rij ${n}: vul een cijfer/letter, minimum of beide in.`)
     }
   })
 
-  if (value.type === 'range') {
-    const sorted = [...ranges].sort((a, b) => a.min - b.min)
-    for (let i = 1; i < sorted.length; i++) {
-      if (sorted[i].min <= sorted[i - 1].max) {
-        errors.push(`Rij ${sorted[i - 1].n} en rij ${sorted[i].n}: de bereiken overlappen.`)
-      }
+  const sorted = [...ranges].sort((a, b) => a.min - b.min)
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i].min <= sorted[i - 1].max) {
+      errors.push(`Rij ${sorted[i - 1].n} en rij ${sorted[i].n}: de bereiken overlappen.`)
     }
   }
 
@@ -125,19 +133,12 @@ export function validateSystem(value: unknown): string[] {
 }
 
 export function toDraft(system: GradeSystem): DraftRow[] {
-  const normalized = normalizeSystem(system)
-  switch (normalized.type) {
-    case 'exact':
-      return normalized.conversions.map(c => ({ grade: c.grade, min: '', max: '', ppe: String(c.ppe) }))
-    case 'range':
-      return normalized.conversions.map(c => ({
-        grade: '', min: formatNumber(c.min), max: formatNumber(c.max), ppe: String(c.ppe),
-      }))
-    case 'threshold':
-      return normalized.conversions.map(c => ({
-        grade: '', min: formatNumber(c.min), max: '', ppe: String(c.ppe),
-      }))
-  }
+  return normalizeSystem(system).conversions.map(c => ({
+    grade: c.grade ?? '',
+    min: c.min === undefined ? '' : formatNumber(c.min),
+    max: c.max === undefined ? '' : formatNumber(c.max),
+    ppe: String(c.ppe),
+  }))
 }
 
 export function emptyDraftRow(): DraftRow {
@@ -154,17 +155,16 @@ export function draftToSystem(
     const n = index + 1
     const ppe = Number(row.ppe)
     const entry: Record<string, unknown> = { ppe: row.ppe === '' ? NaN : ppe }
-    if (base.type === 'exact') {
-      entry.grade = row.grade.trim()
-    } else {
+    if (row.grade.trim() !== '') entry.grade = row.grade.trim()
+    if (row.min.trim() !== '') {
       const min = parseStrictNumber(row.min)
-      if (min === null) fieldErrors.push(`Rij ${n}: vul een geldig getal in${base.type === 'range' ? ' bij minimum' : ' bij "vanaf cijfer"'}.`)
+      if (min === null) fieldErrors.push(`Rij ${n}: vul een geldig getal in bij minimum.`)
       entry.min = min
-      if (base.type === 'range') {
-        const max = parseStrictNumber(row.max)
-        if (max === null) fieldErrors.push(`Rij ${n}: vul een geldig getal in bij maximum.`)
-        entry.max = max
-      }
+    }
+    if (row.max.trim() !== '') {
+      const max = parseStrictNumber(row.max)
+      if (max === null) fieldErrors.push(`Rij ${n}: vul een geldig getal in bij maximum.`)
+      entry.max = max
     }
     return entry
   })
@@ -177,20 +177,16 @@ export function draftToSystem(
 }
 
 function rowKey(system: GradeSystem, index: number): { key: string; label: string; ppe: PPEValue } {
-  switch (system.type) {
-    case 'exact': {
-      const c = system.conversions[index]
-      return { key: c.grade, label: c.grade, ppe: c.ppe }
-    }
-    case 'range': {
-      const c = system.conversions[index]
-      return { key: `${c.min}-${c.max}`, label: `${formatNumber(c.min)} – ${formatNumber(c.max)}`, ppe: c.ppe }
-    }
-    case 'threshold': {
-      const c = system.conversions[index]
-      return { key: String(c.min), label: `vanaf ${formatNumber(c.min)}`, ppe: c.ppe }
-    }
+  const c = system.conversions[index]
+  const labels: string[] = []
+  if (c.grade !== undefined) labels.push(c.grade)
+  if (c.min !== undefined && c.max !== undefined) {
+    labels.push(`${formatNumber(c.min)} – ${formatNumber(c.max)}`)
+  } else if (c.min !== undefined) {
+    labels.push(`vanaf ${formatNumber(c.min)}`)
   }
+  const label = labels.join(' / ')
+  return { key: label.toLowerCase(), label, ppe: c.ppe }
 }
 
 // Row-level differences, matched on the grade/boundary. Editing a boundary shows as removed + added.
@@ -237,9 +233,9 @@ function formatJsonNumber(value: number): string {
 export function serializeSystem(system: GradeSystem): string {
   const rows = system.conversions.map(c => {
     const fields: string[] = []
-    if ('grade' in c) fields.push(`"grade": ${JSON.stringify(c.grade)}`)
-    if ('min' in c) fields.push(`"min": ${formatJsonNumber(c.min)}`)
-    if ('max' in c) fields.push(`"max": ${formatJsonNumber(c.max)}`)
+    if (c.grade !== undefined) fields.push(`"grade": ${JSON.stringify(c.grade)}`)
+    if (c.min !== undefined) fields.push(`"min": ${formatJsonNumber(c.min)}`)
+    if (c.max !== undefined) fields.push(`"max": ${formatJsonNumber(c.max)}`)
     fields.push(`"ppe": ${formatJsonNumber(c.ppe)}`)
     return `        {\n${fields.map(f => `          ${f}`).join(',\n')}\n        }`
   })
@@ -248,7 +244,6 @@ export function serializeSystem(system: GradeSystem): string {
     `      "id": ${JSON.stringify(system.id)},`,
     `      "country": ${JSON.stringify(system.country)},`,
     `      "name": ${JSON.stringify(system.name)},`,
-    `      "type": ${JSON.stringify(system.type)},`,
     `      "inverse": ${system.inverse},`,
     '      "conversions": [',
     rows.join(',\n'),

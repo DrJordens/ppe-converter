@@ -170,16 +170,13 @@ for key, conversions in conversion_tables.items():
 
     if is_exact:
         conv_list = [{'grade': str(g), 'ppe': float(p)} for g, p in conversions]
-        type_ = 'exact'
     else:
         conv_list = [{'min': float(g), 'ppe': float(p)} for g, p in conversions]
-        type_ = 'threshold'
 
     grade_systems.append({
         'id': id_,
         'country': country,
         'name': name,
-        'type': type_,
         'inverse': inverse,
         'conversions': conv_list,
     })

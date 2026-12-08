@@ -28,7 +28,7 @@ describe('EditGradeSystemDialog', () => {
   it('previews the selected system and cannot be saved without changes', () => {
     setup()
     expect(screen.getByText(/Nederland — 10-puntsschaal \(VWO\)/)).toBeTruthy()
-    expect((screen.getByLabelText('Rij 1: vanaf cijfer') as HTMLInputElement).value).toBe('8,5')
+    expect((screen.getByLabelText('Rij 1: minimum of vanaf cijfer') as HTMLInputElement).value).toBe('8,5')
     expect((screen.getByLabelText('Rij 1: PPE') as HTMLSelectElement).value).toBe('5')
     expect((screen.getByRole('button', { name: 'Opslaan' }) as HTMLButtonElement).disabled).toBe(true)
   })
@@ -78,7 +78,7 @@ describe('EditGradeSystemDialog', () => {
 
   it('blocks saving while a field is invalid and explains why', async () => {
     const { user } = setup()
-    const min = screen.getByLabelText('Rij 1: vanaf cijfer')
+    const min = screen.getByLabelText('Rij 1: minimum of vanaf cijfer')
     await user.clear(min)
     await user.type(min, '8x')
     expect(screen.getByRole('alert').textContent).toContain('Rij 1')
@@ -87,11 +87,11 @@ describe('EditGradeSystemDialog', () => {
 
   it('lets users add and remove rows', async () => {
     const { user } = setup()
-    const before = screen.getAllByLabelText(/vanaf cijfer$/).length
+    const before = screen.getAllByLabelText(/minimum of vanaf cijfer$/).length
     await user.click(screen.getByRole('button', { name: '+ Rij toevoegen' }))
-    expect(screen.getAllByLabelText(/vanaf cijfer$/).length).toBe(before + 1)
+    expect(screen.getAllByLabelText(/minimum of vanaf cijfer$/).length).toBe(before + 1)
     await user.click(screen.getByRole('button', { name: `Verwijder rij ${before + 1}` }))
-    expect(screen.getAllByLabelText(/vanaf cijfer$/).length).toBe(before)
+    expect(screen.getAllByLabelText(/minimum of vanaf cijfer$/).length).toBe(before)
   })
 
   it('shows the server error and stays open when saving fails', async () => {

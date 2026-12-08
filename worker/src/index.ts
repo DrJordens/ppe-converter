@@ -96,7 +96,7 @@ function parseSubmission(raw: string): Submission {
   const before = previous as GradeSystem
   const after = updated as GradeSystem
   if (
-    before.id !== after.id || before.type !== after.type || before.inverse !== after.inverse ||
+    before.id !== after.id || before.inverse !== after.inverse ||
     before.country !== after.country || before.name !== after.name
   ) {
     throw new HttpError(400, 'Alleen de conversietabel van een cijfersysteem mag worden gewijzigd.')

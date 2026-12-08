@@ -48,11 +48,13 @@ Project layout:
 
 ## Grade systems
 
-All systems live in `public/data/grade-systems.json`. Each has a `type`:
+All systems live in `public/data/grade-systems.json`. Each conversion row describes its own matchers, so one
+system can contain exact grades and numeric scales without a separate `type` field:
 
-- `threshold`: `{ min, ppe }` entries; the highest `min` not above the grade wins.
-- `range`: `{ min, max, ppe }` entries.
-- `exact`: `{ grade, ppe }` entries (letters; case-insensitive).
+- `{ grade, ppe }`: an exact grade (case-insensitive).
+- `{ min, ppe }`: a threshold; the highest `min` not above the grade wins.
+- `{ min, max, ppe }`: a bounded numeric range.
+- `{ grade, min, ppe }`: equivalent letter and numeric forms mapping to the same PPE value.
 
 `inverse: true` marks systems where a lower grade is better. `npm test` checks that ids are unique, that every `ppe` is
 a valid PPE value and that the samples in `test-data/` convert as expected.
@@ -60,7 +62,7 @@ a valid PPE value and that the samples in `test-data/` convert as expected.
 There are two ways to change a system:
 
 - **Through the tool** (preferred for corrections of values): see the next section.
-- **In the JSON file** (for new systems, or changes to name, country, type or `inverse`, which the tool cannot do).
+- **In the JSON file** (for new systems, or changes to name, country or `inverse`, which the tool cannot do).
   Commit and push to `main`; the deploy runs the tests first. Country search aliases live in `src/utils/searchTags.ts`.
 
 ## Correcting a grade system ("Corrigeer Cijfersysteem")

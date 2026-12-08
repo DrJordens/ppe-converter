@@ -61,28 +61,27 @@ export function weightedMeanPPE(items: { ppe: PPEValue; weight: number }[]): PPE
 // Look up a raw grade string in a grade system and return the corresponding PPE value
 // Returns null if the grade is unrecognised or outside all defined ranges
 export function convertGrade(rawGrade: string, system: GradeSystem): PPEValue | null {
-  if (system.type === 'exact') {
-    const match = system.conversions.find(
-      c => c.grade.toLowerCase() === rawGrade.trim().toLowerCase()
-    )
-    return match?.ppe ?? null
-  }
+  const exact = system.conversions.find(
+    c => c.grade !== undefined && c.grade.toLowerCase() === rawGrade.trim().toLowerCase()
+  )
+  if (exact) return exact.ppe
 
-  if (system.type === 'range') {
-    const num = parseGrade(rawGrade)
-    if (num === null) return null
-    const match = system.conversions.find(c => num >= c.min && num <= c.max)
-    return match?.ppe ?? null
-  }
-
-  // threshold: scan ascending by min, keep the last entry whose min is <= grade
   const num = parseGrade(rawGrade)
   if (num === null) return null
-  const sorted = [...system.conversions].sort((a, b) => a.min - b.min)
+
+  const range = system.conversions.find(
+    c => c.min !== undefined && c.max !== undefined && num >= c.min && num <= c.max
+  )
+  if (range) return range.ppe
+
+  // Threshold rows: the highest minimum not above the grade wins.
   let result: PPEValue | null = null
-  for (const c of sorted) {
-    if (num >= c.min) result = c.ppe
-    else break
+  let highestMin = -Infinity
+  for (const c of system.conversions) {
+    if (c.min !== undefined && c.max === undefined && num >= c.min && c.min > highestMin) {
+      highestMin = c.min
+      result = c.ppe
+    }
   }
   return result
 }
